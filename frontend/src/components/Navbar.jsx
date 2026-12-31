@@ -1,0 +1,160 @@
+import React, { useState } from 'react'
+import { Link } from 'react-router-dom'
+import { ShoppingCart, Search, Menu, X, ChevronDown } from 'lucide-react'
+
+const Navbar = () => {
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+  const [isCategoriesOpen, setIsCategoriesOpen] = useState(false)
+
+  return (
+    <nav className="bg-white border-b border-gray-200 sticky top-0 z-50">
+      <div className="container-custom">
+        <div className="flex items-center justify-between h-16">
+          {/* Logo */}
+          <Link to="/" className="flex items-center space-x-2">
+            <ShoppingCart className="w-8 h-8 text-orange-500" />
+            <span className="text-xl font-bold text-navy-900">EvitReviews</span>
+          </Link>
+
+          {/* Desktop Navigation */}
+          <div className="hidden md:flex items-center space-x-8">
+            <Link to="/" className="text-gray-700 hover:text-orange-500 transition-colors">
+              Home
+            </Link>
+
+            {/* Categories Dropdown */}
+            <div className="relative">
+              <button
+                onClick={() => setIsCategoriesOpen(!isCategoriesOpen)}
+                className="flex items-center space-x-1 text-gray-700 hover:text-orange-500 transition-colors"
+              >
+                <span>Categories</span>
+                <ChevronDown className="w-4 h-4" />
+              </button>
+
+              {isCategoriesOpen && (
+                <div className="absolute top-full left-0 mt-2 w-48 bg-white border border-gray-200 rounded-lg shadow-lg py-2">
+                  <Link
+                    to="/categories"
+                    className="block px-4 py-2 text-gray-700 hover:bg-orange-50 hover:text-orange-500 transition-colors"
+                    onClick={() => setIsCategoriesOpen(false)}
+                  >
+                    Reviews
+                  </Link>
+                  <Link
+                    to="/categories"
+                    className="block px-4 py-2 text-gray-700 hover:bg-orange-50 hover:text-orange-500 transition-colors"
+                    onClick={() => setIsCategoriesOpen(false)}
+                  >
+                    Comparisons
+                  </Link>
+                  <Link
+                    to="/categories"
+                    className="block px-4 py-2 text-gray-700 hover:bg-orange-50 hover:text-orange-500 transition-colors"
+                    onClick={() => setIsCategoriesOpen(false)}
+                  >
+                    Best Lists
+                  </Link>
+                </div>
+              )}
+            </div>
+
+            <Link to="/categories" className="text-gray-700 hover:text-orange-500 transition-colors">
+              About
+            </Link>
+            <Link to="/categories" className="text-gray-700 hover:text-orange-500 transition-colors">
+              Contact
+            </Link>
+
+            {/* Search Icon */}
+            <button className="text-gray-700 hover:text-orange-500 transition-colors">
+              <Search className="w-5 h-5" />
+            </button>
+          </div>
+
+          {/* Mobile Menu Button */}
+          <button
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            className="md:hidden text-gray-700"
+          >
+            {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile Menu */}
+      {isMobileMenuOpen && (
+        <div className="md:hidden bg-white border-t border-gray-200">
+          <div className="px-4 py-4 space-y-3">
+            <Link
+              to="/"
+              className="block text-gray-700 hover:text-orange-500 transition-colors"
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              Home
+            </Link>
+
+            {/* Mobile Categories */}
+            <div>
+              <button
+                onClick={() => setIsCategoriesOpen(!isCategoriesOpen)}
+                className="flex items-center justify-between w-full text-gray-700 hover:text-orange-500 transition-colors"
+              >
+                <span>Categories</span>
+                <ChevronDown className="w-4 h-4" />
+              </button>
+
+              {isCategoriesOpen && (
+                <div className="pl-4 mt-2 space-y-2">
+                  <Link
+                    to="/categories"
+                    className="block text-gray-600 hover:text-orange-500 transition-colors"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                  >
+                    Reviews
+                  </Link>
+                  <Link
+                    to="/categories"
+                    className="block text-gray-600 hover:text-orange-500 transition-colors"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                  >
+                    Comparisons
+                  </Link>
+                  <Link
+                    to="/categories"
+                    className="block text-gray-600 hover:text-orange-500 transition-colors"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                  >
+                    Best Lists
+                  </Link>
+                </div>
+              )}
+            </div>
+
+            <Link
+              to="/categories"
+              className="block text-gray-700 hover:text-orange-500 transition-colors"
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              About
+            </Link>
+            <Link
+              to="/categories"
+              className="block text-gray-700 hover:text-orange-500 transition-colors"
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              Contact
+            </Link>
+
+            <button className="flex items-center space-x-2 text-gray-700 hover:text-orange-500 transition-colors">
+              <Search className="w-5 h-5" />
+              <span>Search</span>
+            </button>
+          </div>
+        </div>
+      )}
+    </nav>
+  )
+}
+
+export default Navbar
