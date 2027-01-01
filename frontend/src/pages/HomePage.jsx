@@ -1,13 +1,68 @@
-import React, { useState } from 'react'
-import { Search, Check, Star, Heart, Shield, Mail, ShieldCheck, Zap, Tag } from 'lucide-react'
+import React, { useState, useEffect, useRef } from 'react'
+import { Search, Check, Star, Heart, Shield, Mail, ShieldCheck, Zap, Tag, X } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import Helmet from '../components/Helmet'
 
 const HomePage = () => {
   const [searchQuery, setSearchQuery] = useState('')
+  const [showSuggestions, setShowSuggestions] = useState(false)
+  const [suggestions, setSuggestions] = useState([])
+  const searchInputRef = useRef(null)
 
   const pageTitle = 'EvitReviews - Smart Choices. Better Products. Everyday.'
   const pageDescription = 'Honest reviews, curated lists, and simple comparisons to help you make smarter buying decisions on Amazon.'
+
+  // Sample search data - this would come from the API in production
+  const searchData = [
+    { type: 'category', name: 'Electronics', slug: 'electronics', image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=100&h=100&fit=crop' },
+    { type: 'category', name: 'Home & Kitchen', slug: 'home-kitchen', image: 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=100&h=100&fit=crop' },
+    { type: 'category', name: 'Computers & Accessories', slug: 'computers-accessories', image: 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=100&h=100&fit=crop' },
+    { type: 'category', name: 'Health & Personal Care', slug: 'health-personal-care', image: 'https://images.unsplash.com/photo-1599058945522-28d584b6f0ff?w=100&h=100&fit=crop' },
+    { type: 'category', name: 'Office Products', slug: 'office-products', image: 'https://images.unsplash.com/photo-1599839575945-a9e5af0c3fa5?w=100&h=100&fit=crop' },
+    { type: 'category', name: 'Outdoor & Sports', slug: 'outdoor-sports', image: 'https://images.unsplash.com/photo-1551632811-561732d1e306?w=100&h=100&fit=crop' },
+    { type: 'article', name: 'Sony WH-1000XM5 Review', slug: 'sony-wh-1000xm5-review', image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=100&h=100&fit=crop' },
+    { type: 'article', name: 'Best 5 Headphones for Work', slug: 'best-5-headphones-work', image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=100&h=100&fit=crop' },
+    { type: 'article', name: 'Logitech MX Master 3S Review', slug: 'logitech-mx-master-3s-review', image: 'https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?w=100&h=100&fit=crop' },
+    { type: 'article', name: 'Amazon Echo (5th Gen) Review', slug: 'amazon-echo-5th-gen-review', image: 'https://images.unsplash.com/photo-1589492477829-5e65395b66cc?w=100&h=100&fit=crop' },
+    { type: 'article', name: 'Best 10 Air Fryers', slug: 'best-10-air-fryers', image: 'https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=100&h=100&fit=crop' },
+    { type: 'article', name: 'Apple Watch vs Samsung Galaxy Watch', slug: 'apple-watch-vs-samsung', image: 'https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=100&h=100&fit=crop' },
+  ]
+
+  useEffect(() => {
+    if (searchQuery.length > 0) {
+      const filtered = searchData.filter(item =>
+        item.name.toLowerCase().includes(searchQuery.toLowerCase())
+      )
+      setSuggestions(filtered)
+      setShowSuggestions(true)
+    } else {
+      setSuggestions([])
+      setShowSuggestions(false)
+    }
+  }, [searchQuery])
+
+  const handleSearch = (e) => {
+    e.preventDefault()
+    console.log('Searching for:', searchQuery)
+    // In production, this would navigate to a search results page
+  }
+
+  const handleSuggestionClick = (suggestion) => {
+    const link = suggestion.type === 'category'
+      ? `/category/${suggestion.slug}`
+      : `/review/${suggestion.slug}`
+    window.location.href = link
+    setSearchQuery('')
+    setShowSuggestions(false)
+  }
+
+  const handleClearSearch = () => {
+    setSearchQuery('')
+    setShowSuggestions(false)
+    if (searchInputRef.current) {
+      searchInputRef.current.focus()
+    }
+  }
 
   const categories = [
     { id: 1, name: 'Electronics', image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&h=200&fit=crop' },
@@ -102,27 +157,75 @@ const HomePage = () => {
                 Honest reviews, curated lists, and simple comparisons to help you make smarter buying decisions.
               </p>
 
-              {/* Search Bar - Single horizontal container on mobile */}
-              <form onSubmit={handleSearch} className="mb-2 md:mb-4">
-                <div className="flex items-center bg-white rounded-lg overflow-hidden">
-                  <div className="relative flex-1">
-                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 md:w-4 md:h-4 text-gray-400" />
-                    <input
-                      type="text"
-                      placeholder="Search for product reviews, comparisons, or lists..."
-                      value={searchQuery}
-                      onChange={(e) => setSearchQuery(e.target.value)}
-                      className="w-full pl-9 md:pl-10 pr-4 py-2 md:py-2.5 text-gray-900 text-xs md:text-sm focus:outline-none"
-                    />
+              {/* Search Bar - Single horizontal container with autocomplete */}
+              <div className="relative mb-2 md:mb-4">
+                <form onSubmit={handleSearch}>
+                  <div className="flex items-center bg-white rounded-lg overflow-hidden">
+                    <div className="relative flex-1">
+                      <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 md:w-4 md:h-4 text-gray-400" />
+                      <input
+                        ref={searchInputRef}
+                        type="text"
+                        placeholder="Search for product reviews, comparisons, or lists..."
+                        value={searchQuery}
+                        onChange={(e) => setSearchQuery(e.target.value)}
+                        onFocus={() => searchQuery.length > 0 && setShowSuggestions(true)}
+                        className="w-full pl-9 md:pl-10 pr-8 md:pr-4 py-2 md:py-2.5 text-gray-900 text-xs md:text-sm focus:outline-none"
+                      />
+                      {searchQuery && (
+                        <button
+                          type="button"
+                          onClick={handleClearSearch}
+                          className="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                        >
+                          <X className="w-3.5 h-3.5 md:w-4 md:h-4" />
+                        </button>
+                      )}
+                    </div>
+                    <button
+                      type="submit"
+                      className="bg-orange-500 hover:bg-orange-600 text-white px-3 md:px-5 py-2 md:py-2.5 font-semibold transition-colors text-xs md:text-sm whitespace-nowrap"
+                    >
+                      Search
+                    </button>
                   </div>
-                  <button
-                    type="submit"
-                    className="bg-orange-500 hover:bg-orange-600 text-white px-3 md:px-5 py-2 md:py-2.5 font-semibold transition-colors text-xs md:text-sm whitespace-nowrap"
-                  >
-                    Search
-                  </button>
-                </div>
-              </form>
+                </form>
+
+                {/* Search Suggestions Dropdown */}
+                {showSuggestions && suggestions.length > 0 && (
+                  <div className="absolute top-full left-0 right-0 mt-2 bg-white rounded-lg shadow-xl border border-gray-200 z-50 max-h-80 overflow-y-auto">
+                    {suggestions.map((suggestion, index) => (
+                      <button
+                        key={index}
+                        onClick={() => handleSuggestionClick(suggestion)}
+                        className="w-full text-left px-4 py-3 hover:bg-gray-50 transition-colors flex items-center gap-3 border-b border-gray-100 last:border-0"
+                      >
+                        {suggestion.image && (
+                          <img
+                            src={suggestion.image}
+                            alt={suggestion.name}
+                            className="w-10 h-10 md:w-12 md:h-12 object-cover rounded-lg flex-shrink-0"
+                          />
+                        )}
+                        <div className="flex-1 min-w-0">
+                          <div className="text-xs font-semibold text-orange-500 uppercase mb-0.5">
+                            {suggestion.type}
+                          </div>
+                          <div className="text-sm font-medium text-navy-900 truncate">
+                            {suggestion.name}
+                          </div>
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                {showSuggestions && suggestions.length === 0 && (
+                  <div className="absolute top-full left-0 right-0 mt-2 bg-white rounded-lg shadow-xl border border-gray-200 p-4 z-50">
+                    <p className="text-sm text-gray-500 text-center">No results found for "{searchQuery}"</p>
+                  </div>
+                )}
+              </div>
 
               {/* Trust Statements - Icon left, text right, two lines */}
               <div className="grid grid-cols-3 gap-1 md:gap-4 text-[9px] md:text-xs md:text-sm">

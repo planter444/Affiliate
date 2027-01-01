@@ -9,7 +9,7 @@ const Navbar = () => {
   const [isSearchOpen, setIsSearchOpen] = useState(false)
 
   return (
-    <nav className="bg-white border-b border-gray-200 sticky top-0 z-50 h-[60px] md:h-[70px]">
+    <nav className="bg-white border-b border-gray-200 sticky top-0 z-50 h-[50px] md:h-[70px]">
       <div className="container-custom">
         <div className="flex items-center justify-between h-full">
           {/* Logo */}
