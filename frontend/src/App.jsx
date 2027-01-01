@@ -25,7 +25,7 @@ function App() {
           <Route path="/category/:slug" element={<MainLayout><CategoryPage /></MainLayout>} />
           <Route path="/review/:slug" element={<MainLayout><ReviewPage /></MainLayout>} />
           <Route path="/admin72" element={<AdminLogin />} />
-          <Route path="/admin72" element={
+          <Route path="/admin72/dashboard" element={
             <ProtectedRoute>
               <AdminDashboard />
             </ProtectedRoute>

@@ -15,7 +15,7 @@ const AdminLogin = () => {
 
     const result = await login(email, password)
     if (result.success) {
-      navigate('/admin72')
+      navigate('/admin72/dashboard')
     } else {
       setError('Invalid email or password')
     }
