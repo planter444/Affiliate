@@ -188,7 +188,7 @@ CREATE INDEX idx_article_products_product ON article_products(product_id);
 
 -- Insert default admin user (password: admin123 - should be changed in production)
 INSERT INTO admin_users (email, password_hash, name, role)
-VALUES ('admin@evitreviews.com', '$2a$10$rOZ3HvPz7z8X0mF3nV5xLeKvJ4X5x5x5x5x5x5x5x5x5x5x5x5x5', 'Admin', 'admin');
+VALUES ('admin@evitreviews.com', '$2b$10$hzjufT/RUvh5SVqaJMiHZuEIlMi2iYR1rCg6JHeoikm5ApnRS1XvO', 'Admin', 'admin');
 
 -- Insert default website settings
 INSERT INTO website_settings (site_name, tagline, primary_color, secondary_color, accent_color)
