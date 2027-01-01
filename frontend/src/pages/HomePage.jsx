@@ -90,7 +90,7 @@ const HomePage = () => {
       />
 
       {/* Hero Section - Compact on mobile, fixed height on desktop */}
-      <section className="bg-navy-900 text-white py-4 md:py-0 md:h-[300px]">
+      <section className="bg-navy-900 text-white py-3 md:py-0 md:h-[300px]">
         <div className="container-custom">
           <div className="grid md:grid-cols-2 gap-3 md:gap-8 items-center">
             {/* Left Column */}
