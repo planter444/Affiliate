@@ -13,8 +13,8 @@ const HomePage = () => {
     { id: 1, name: 'Electronics', image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&h=200&fit=crop' },
     { id: 2, name: 'Home & Kitchen', image: 'https://images.unsplash.com/photo-1570222094114-d054aab6422e?w=300&h=200&fit=crop' },
     { id: 3, name: 'Computers & Accessories', image: 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=300&h=200&fit=crop' },
-    { id: 4, name: 'Health & Personal Care', image: 'https://images.unsplash.com/photo-1517836357463-df368909c77d?w=300&h=200&fit=crop' },
-    { id: 5, name: 'Office Products', image: 'https://images.unsplash.com/photo-1506439771560-b0750aca4e5a?w=300&h=200&fit=crop' },
+    { id: 4, name: 'Health & Personal Care', image: 'https://images.unsplash.com/photo-1599058945522-28d584b6f0ff?w=300&h=200&fit=crop' },
+    { id: 5, name: 'Office Products', image: 'https://images.unsplash.com/photo-1599839575945-a9e5af0c3fa5?w=300&h=200&fit=crop' },
     { id: 6, name: 'Outdoor & Sports', image: 'https://images.unsplash.com/photo-1551632811-561732d1e306?w=300&h=200&fit=crop' },
   ]
 
@@ -89,21 +89,21 @@ const HomePage = () => {
         url={window.location.href}
       />
 
-      {/* Hero Section - Mobile: image below trust, Desktop: 2-column */}
-      <section className="bg-navy-900 text-white py-8 md:py-0 md:h-[300px]">
+      {/* Hero Section - Compact on mobile, fixed height on desktop */}
+      <section className="bg-navy-900 text-white py-6 md:py-0 md:h-[300px]">
         <div className="container-custom">
-          <div className="grid md:grid-cols-2 gap-6 md:gap-8 items-center">
+          <div className="grid md:grid-cols-2 gap-4 md:gap-8 items-center">
             {/* Left Column */}
             <div className="flex flex-col justify-center">
-              <h1 className="text-2xl md:text-3xl lg:text-4xl font-bold mb-3 leading-tight">
+              <h1 className="text-xl md:text-3xl lg:text-4xl font-bold mb-2 md:mb-3 leading-tight">
                 Find the Best Products on <span className="text-orange-500">Amazon</span>
               </h1>
-              <p className="text-gray-300 text-sm md:text-base mb-4 max-w-lg">
+              <p className="text-gray-300 text-xs md:text-sm md:text-base mb-3 md:mb-4 max-w-lg">
                 Honest reviews, curated lists, and simple comparisons to help you make smarter buying decisions.
               </p>
 
               {/* Search Bar */}
-              <form onSubmit={handleSearch} className="mb-4">
+              <form onSubmit={handleSearch} className="mb-3 md:mb-4">
                 <div className="flex flex-col sm:flex-row gap-2">
                   <div className="relative flex-1">
                     <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
@@ -112,12 +112,12 @@ const HomePage = () => {
                       placeholder="Search for product reviews, comparisons, or lists..."
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
-                      className="w-full pl-10 pr-4 py-2.5 rounded-lg text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"
+                      className="w-full pl-10 pr-4 py-2 md:py-2.5 rounded-lg text-gray-900 text-xs md:text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"
                     />
                   </div>
                   <button
                     type="submit"
-                    className="bg-orange-500 hover:bg-orange-600 text-white px-5 py-2.5 rounded-lg font-semibold transition-colors text-sm whitespace-nowrap"
+                    className="bg-orange-500 hover:bg-orange-600 text-white px-4 md:px-5 py-2 md:py-2.5 rounded-lg font-semibold transition-colors text-xs md:text-sm whitespace-nowrap"
                   >
                     Search
                   </button>
@@ -125,22 +125,22 @@ const HomePage = () => {
               </form>
 
               {/* Trust Statements - Horizontal with correct icons */}
-              <div className="flex flex-col md:flex-row md:flex-wrap gap-3 md:gap-4 text-xs md:text-sm">
-                <div className="flex items-center space-x-2 md:space-x-3">
-                  <div className="w-5 h-5 md:w-6 md:h-6 rounded-full border-2 border-orange-500 flex items-center justify-center flex-shrink-0">
-                    <ShieldCheck className="w-2.5 h-2.5 md:w-3 md:h-3 text-orange-500" />
+              <div className="flex flex-wrap gap-2 md:gap-4 text-[10px] md:text-xs md:text-sm">
+                <div className="flex items-center space-x-1.5 md:space-x-3">
+                  <div className="w-4 h-4 md:w-6 md:h-6 rounded-full border-2 border-orange-500 flex items-center justify-center flex-shrink-0">
+                    <ShieldCheck className="w-2 h-2 md:w-3 md:h-3 text-orange-500" />
                   </div>
                   <span className="text-gray-300">Honest & Unbiased Reviews</span>
                 </div>
-                <div className="flex items-center space-x-2 md:space-x-3">
-                  <div className="w-5 h-5 md:w-6 md:h-6 rounded-full border-2 border-orange-500 flex items-center justify-center flex-shrink-0">
-                    <Zap className="w-2.5 h-2.5 md:w-3 md:h-3 text-orange-500" />
+                <div className="flex items-center space-x-1.5 md:space-x-3">
+                  <div className="w-4 h-4 md:w-6 md:h-6 rounded-full border-2 border-orange-500 flex items-center justify-center flex-shrink-0">
+                    <Zap className="w-2 h-2 md:w-3 md:h-3 text-orange-500" />
                   </div>
                   <span className="text-gray-300">Top Product Recommendations</span>
                 </div>
-                <div className="flex items-center space-x-2 md:space-x-3">
-                  <div className="w-5 h-5 md:w-6 md:h-6 rounded-full border-2 border-orange-500 flex items-center justify-center flex-shrink-0">
-                    <Tag className="w-2.5 h-2.5 md:w-3 md:h-3 text-orange-500" />
+                <div className="flex items-center space-x-1.5 md:space-x-3">
+                  <div className="w-4 h-4 md:w-6 md:h-6 rounded-full border-2 border-orange-500 flex items-center justify-center flex-shrink-0">
+                    <Tag className="w-2 h-2 md:w-3 md:h-3 text-orange-500" />
                   </div>
                   <span className="text-gray-300">Amazon Affiliate Picks</span>
                 </div>
@@ -148,11 +148,11 @@ const HomePage = () => {
             </div>
 
             {/* Right Column - Product Image (Desktop: right side, Mobile: below trust) */}
-            <div className="md:flex items-center justify-center h-full">
+            <div className="md:flex items-center justify-center h-full pt-2 md:pt-0">
               <img
                 src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=600&h=400&fit=crop"
                 alt="Products"
-                className="w-full h-[200px] md:h-[240px] object-cover rounded-lg"
+                className="w-full h-[160px] md:h-[240px] object-cover rounded-lg"
               />
             </div>
           </div>
