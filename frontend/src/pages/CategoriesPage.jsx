@@ -50,7 +50,7 @@ const CategoriesPage = () => {
       {/* Categories Grid - 2 columns on mobile */}
       <section className="py-10 bg-white">
         <div className="container-custom">
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4">
             {categories.map((category) => (
               <Link
                 key={category.id}

@@ -7,15 +7,15 @@ const Navbar = () => {
   const [isCategoriesOpen, setIsCategoriesOpen] = useState(false)
 
   return (
-    <nav className="bg-white border-b border-gray-200 sticky top-0 z-50 h-[70px] md:h-[70px]">
+    <nav className="bg-white border-b border-gray-200 sticky top-0 z-50 h-[60px] md:h-[70px]">
       <div className="container-custom">
         <div className="flex items-center justify-between h-full">
           {/* Logo */}
           <div className="flex items-center space-x-2 md:space-x-3">
-            <ShoppingCart className="w-6 h-6 md:w-8 md:h-8 text-orange-500 flex-shrink-0" />
+            <ShoppingCart className="w-5 h-5 md:w-8 md:h-8 text-orange-500 flex-shrink-0" />
             <div className="flex-shrink-0">
-              <Link to="/" className="text-base md:text-xl font-bold text-navy-900 block leading-tight">EvitReviews</Link>
-              <p className="text-[10px] md:text-xs text-gray-500 leading-tight hidden sm:block">Smart Choices. Better Products. Everyday.</p>
+              <Link to="/" className="text-sm md:text-xl font-bold text-navy-900 block leading-tight">EvitReviews</Link>
+              <p className="text-[9px] md:text-xs text-gray-500 leading-tight">Smart Choices. Better Products. Everyday.</p>
             </div>
           </div>
 

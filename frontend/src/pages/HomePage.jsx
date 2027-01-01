@@ -90,15 +90,15 @@ const HomePage = () => {
       />
 
       {/* Hero Section - Compact on mobile, fixed height on desktop */}
-      <section className="bg-navy-900 text-white py-6 md:py-0 md:h-[300px]">
+      <section className="bg-navy-900 text-white py-5 md:py-0 md:h-[300px]">
         <div className="container-custom">
           <div className="grid md:grid-cols-2 gap-4 md:gap-8 items-center">
             {/* Left Column */}
             <div className="flex flex-col justify-center">
-              <h1 className="text-xl md:text-3xl lg:text-4xl font-bold mb-2 md:mb-3 leading-tight">
+              <h1 className="text-lg md:text-3xl lg:text-4xl font-bold mb-2 md:mb-3 leading-tight">
                 Find the Best Products on <span className="text-orange-500">Amazon</span>
               </h1>
-              <p className="text-gray-300 text-xs md:text-sm md:text-base mb-3 md:mb-4 max-w-lg">
+              <p className="text-gray-300 text-[11px] md:text-sm md:text-base mb-3 md:mb-4 max-w-lg">
                 Honest reviews, curated lists, and simple comparisons to help you make smarter buying decisions.
               </p>
 
@@ -124,25 +124,25 @@ const HomePage = () => {
                 </div>
               </form>
 
-              {/* Trust Statements - Horizontal with correct icons */}
-              <div className="flex flex-wrap gap-2 md:gap-4 text-[10px] md:text-xs md:text-sm">
-                <div className="flex items-center space-x-1.5 md:space-x-3">
-                  <div className="w-4 h-4 md:w-6 md:h-6 rounded-full border-2 border-orange-500 flex items-center justify-center flex-shrink-0">
-                    <ShieldCheck className="w-2 h-2 md:w-3 md:h-3 text-orange-500" />
+              {/* Trust Statements - Horizontal with correct icons, force one row */}
+              <div className="flex items-center justify-between gap-1 md:gap-4 text-[9px] md:text-xs md:text-sm">
+                <div className="flex items-center space-x-1 md:space-x-2 flex-1 min-w-0">
+                  <div className="w-3.5 h-3.5 md:w-6 md:h-6 rounded-full border-2 border-orange-500 flex items-center justify-center flex-shrink-0">
+                    <ShieldCheck className="w-1.5 h-1.5 md:w-3 md:h-3 text-orange-500" />
                   </div>
-                  <span className="text-gray-300">Honest & Unbiased Reviews</span>
+                  <span className="text-gray-300 truncate">Honest & Unbiased Reviews</span>
                 </div>
-                <div className="flex items-center space-x-1.5 md:space-x-3">
-                  <div className="w-4 h-4 md:w-6 md:h-6 rounded-full border-2 border-orange-500 flex items-center justify-center flex-shrink-0">
-                    <Zap className="w-2 h-2 md:w-3 md:h-3 text-orange-500" />
+                <div className="flex items-center space-x-1 md:space-x-2 flex-1 min-w-0">
+                  <div className="w-3.5 h-3.5 md:w-6 md:h-6 rounded-full border-2 border-orange-500 flex items-center justify-center flex-shrink-0">
+                    <Zap className="w-1.5 h-1.5 md:w-3 md:h-3 text-orange-500" />
                   </div>
-                  <span className="text-gray-300">Top Product Recommendations</span>
+                  <span className="text-gray-300 truncate">Top Product Recommendations</span>
                 </div>
-                <div className="flex items-center space-x-1.5 md:space-x-3">
-                  <div className="w-4 h-4 md:w-6 md:h-6 rounded-full border-2 border-orange-500 flex items-center justify-center flex-shrink-0">
-                    <Tag className="w-2 h-2 md:w-3 md:h-3 text-orange-500" />
+                <div className="flex items-center space-x-1 md:space-x-2 flex-1 min-w-0">
+                  <div className="w-3.5 h-3.5 md:w-6 md:h-6 rounded-full border-2 border-orange-500 flex items-center justify-center flex-shrink-0">
+                    <Tag className="w-1.5 h-1.5 md:w-3 md:h-3 text-orange-500" />
                   </div>
-                  <span className="text-gray-300">Amazon Affiliate Picks</span>
+                  <span className="text-gray-300 truncate">Amazon Affiliate Picks</span>
                 </div>
               </div>
             </div>
@@ -152,24 +152,24 @@ const HomePage = () => {
               <img
                 src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=600&h=400&fit=crop"
                 alt="Products"
-                className="w-full h-[160px] md:h-[240px] object-cover rounded-lg"
+                className="w-full h-[140px] md:h-[240px] object-cover rounded-lg"
               />
             </div>
           </div>
         </div>
       </section>
 
-      {/* Shop by Category - 2 columns on mobile, 6 on desktop */}
-      <section className="py-8 md:py-10 bg-white">
+      {/* Shop by Category - 3 columns on mobile, 6 on desktop */}
+      <section className="py-6 md:py-8 md:py-10 bg-white">
         <div className="container-custom">
-          <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-4 md:mb-6 gap-2">
-            <h2 className="text-xl md:text-2xl font-bold text-navy-900">Shop by Category</h2>
-            <Link to="/categories" className="text-orange-500 hover:text-orange-600 font-semibold text-sm">
+          <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 md:mb-4 md:mb-6 gap-2">
+            <h2 className="text-lg md:text-xl md:text-2xl font-bold text-navy-900">Shop by Category</h2>
+            <Link to="/categories" className="text-orange-500 hover:text-orange-600 font-semibold text-xs md:text-sm">
               View All Categories →
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 md:gap-4">
+          <div className="grid grid-cols-3 md:grid-cols-3 lg:grid-cols-6 gap-2 md:gap-3 md:gap-4">
             {categories.map((category) => (
               <Link
                 key={category.id}
@@ -177,15 +177,15 @@ const HomePage = () => {
                 className="group"
               >
                 <div className="bg-white border border-gray-200 rounded-lg overflow-hidden hover:shadow-md transition-shadow">
-                  <div className="h-24 md:h-28 overflow-hidden">
+                  <div className="h-20 md:h-24 md:h-28 overflow-hidden">
                     <img
                       src={category.image}
                       alt={category.name}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                     />
                   </div>
-                  <div className="p-2 md:p-3 text-center">
-                    <h3 className="font-bold text-navy-900 group-hover:text-orange-500 transition-colors text-xs md:text-sm">
+                  <div className="p-1.5 md:p-2 md:p-3 text-center">
+                    <h3 className="font-bold text-navy-900 group-hover:text-orange-500 transition-colors text-[10px] md:text-xs md:text-sm leading-tight">
                       {category.name}
                     </h3>
                   </div>
