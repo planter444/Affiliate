@@ -1,10 +1,12 @@
 import React, { useState } from 'react'
 import { ShoppingCart, Search, Menu, X, ChevronDown } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import SearchModal from './SearchModal'
 
 const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [isCategoriesOpen, setIsCategoriesOpen] = useState(false)
+  const [isSearchOpen, setIsSearchOpen] = useState(false)
 
   return (
     <nav className="bg-white border-b border-gray-200 sticky top-0 z-50 h-[60px] md:h-[70px]">
@@ -79,7 +81,10 @@ const Navbar = () => {
             </Link>
 
             {/* Search Icon */}
-            <button className="text-gray-700 hover:text-orange-500 transition-colors">
+            <button 
+              onClick={() => setIsSearchOpen(true)}
+              className="text-gray-700 hover:text-orange-500 transition-colors"
+            >
               <Search className="w-5 h-5" />
             </button>
           </div>
@@ -87,7 +92,10 @@ const Navbar = () => {
           {/* Mobile Navigation */}
           <div className="flex items-center space-x-2 md:hidden">
             {/* Search Icon */}
-            <button className="text-gray-700 hover:text-orange-500 transition-colors">
+            <button 
+              onClick={() => setIsSearchOpen(true)}
+              className="text-gray-700 hover:text-orange-500 transition-colors"
+            >
               <Search className="w-5 h-5" />
             </button>
 
@@ -192,6 +200,8 @@ const Navbar = () => {
           </div>
         </div>
       )}
+
+      <SearchModal isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
     </nav>
   )
 }
