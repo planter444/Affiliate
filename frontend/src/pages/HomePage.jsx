@@ -11,7 +11,7 @@ const HomePage = () => {
 
   const categories = [
     { id: 1, name: 'Electronics', image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&h=200&fit=crop' },
-    { id: 2, name: 'Home & Kitchen', image: 'https://images.unsplash.com/photo-1570222094114-d054aab6422e?w=300&h=200&fit=crop' },
+    { id: 2, name: 'Home & Kitchen', image: 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=300&h=200&fit=crop' },
     { id: 3, name: 'Computers & Accessories', image: 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=300&h=200&fit=crop' },
     { id: 4, name: 'Health & Personal Care', image: 'https://images.unsplash.com/photo-1599058945522-28d584b6f0ff?w=300&h=200&fit=crop' },
     { id: 5, name: 'Office Products', image: 'https://images.unsplash.com/photo-1599839575945-a9e5af0c3fa5?w=300&h=200&fit=crop' },
