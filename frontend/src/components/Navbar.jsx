@@ -94,9 +94,9 @@ const Navbar = () => {
         </div>
       </div>
 
-      {/* Mobile Menu */}
+      {/* Mobile Menu - Push down instead of overlay */}
       {isMobileMenuOpen && (
-        <div className="md:hidden bg-white border-t border-gray-200">
+        <div className="md:hidden bg-white border-t border-gray-200 transition-all duration-300">
           <div className="px-4 py-4 space-y-3">
             <Link
               to="/"

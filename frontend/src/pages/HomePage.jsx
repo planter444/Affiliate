@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Search, Check, Star, Heart, Shield, Mail } from 'lucide-react'
+import { Search, Check, Star, Heart, Shield, Mail, ShieldCheck, Zap, Tag } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import Helmet from '../components/Helmet'
 
@@ -89,7 +89,7 @@ const HomePage = () => {
         url={window.location.href}
       />
 
-      {/* Hero Section - Auto-height for mobile, fixed for desktop */}
+      {/* Hero Section - Mobile: image below trust, Desktop: 2-column */}
       <section className="bg-navy-900 text-white py-8 md:py-0 md:h-[300px]">
         <div className="container-custom">
           <div className="grid md:grid-cols-2 gap-6 md:gap-8 items-center">
@@ -124,35 +124,35 @@ const HomePage = () => {
                 </div>
               </form>
 
-              {/* Trust Statements - Vertical on mobile, horizontal on desktop */}
+              {/* Trust Statements - Horizontal with correct icons */}
               <div className="flex flex-col md:flex-row md:flex-wrap gap-3 md:gap-4 text-xs md:text-sm">
-                <div className="flex items-center space-x-2">
+                <div className="flex items-center space-x-2 md:space-x-3">
                   <div className="w-5 h-5 md:w-6 md:h-6 rounded-full border-2 border-orange-500 flex items-center justify-center flex-shrink-0">
-                    <Check className="w-2.5 h-2.5 md:w-3 md:h-3 text-orange-500" />
+                    <ShieldCheck className="w-2.5 h-2.5 md:w-3 md:h-3 text-orange-500" />
                   </div>
                   <span className="text-gray-300">Honest & Unbiased Reviews</span>
                 </div>
-                <div className="flex items-center space-x-2">
+                <div className="flex items-center space-x-2 md:space-x-3">
                   <div className="w-5 h-5 md:w-6 md:h-6 rounded-full border-2 border-orange-500 flex items-center justify-center flex-shrink-0">
-                    <Check className="w-2.5 h-2.5 md:w-3 md:h-3 text-orange-500" />
+                    <Zap className="w-2.5 h-2.5 md:w-3 md:h-3 text-orange-500" />
                   </div>
                   <span className="text-gray-300">Top Product Recommendations</span>
                 </div>
-                <div className="flex items-center space-x-2">
+                <div className="flex items-center space-x-2 md:space-x-3">
                   <div className="w-5 h-5 md:w-6 md:h-6 rounded-full border-2 border-orange-500 flex items-center justify-center flex-shrink-0">
-                    <Check className="w-2.5 h-2.5 md:w-3 md:h-3 text-orange-500" />
+                    <Tag className="w-2.5 h-2.5 md:w-3 md:h-3 text-orange-500" />
                   </div>
                   <span className="text-gray-300">Amazon Affiliate Picks</span>
                 </div>
               </div>
             </div>
 
-            {/* Right Column - Hide on mobile */}
-            <div className="hidden md:flex items-center justify-center h-full">
+            {/* Right Column - Product Image (Desktop: right side, Mobile: below trust) */}
+            <div className="md:flex items-center justify-center h-full">
               <img
-                src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=500&h=300&fit=crop"
+                src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=600&h=400&fit=crop"
                 alt="Products"
-                className="w-full h-[240px] object-cover rounded-lg"
+                className="w-full h-[200px] md:h-[240px] object-cover rounded-lg"
               />
             </div>
           </div>
