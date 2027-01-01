@@ -1,5 +1,5 @@
 import React from 'react'
-import { ShoppingCart, Facebook, Twitter, Instagram, Youtube } from 'lucide-react'
+import { ShoppingCart, Share2, Mail, Phone, Globe } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
 const Footer = () => {
@@ -85,16 +85,16 @@ const Footer = () => {
             <h3 className="text-lg font-semibold mb-4">Follow Us</h3>
             <div className="flex space-x-4">
               <a href="#" className="text-gray-300 hover:text-orange-500 transition-colors">
-                <Facebook className="w-6 h-6" />
+                <Share2 className="w-6 h-6" />
               </a>
               <a href="#" className="text-gray-300 hover:text-orange-500 transition-colors">
-                <Twitter className="w-6 h-6" />
+                <Mail className="w-6 h-6" />
               </a>
               <a href="#" className="text-gray-300 hover:text-orange-500 transition-colors">
-                <Instagram className="w-6 h-6" />
+                <Globe className="w-6 h-6" />
               </a>
               <a href="#" className="text-gray-300 hover:text-orange-500 transition-colors">
-                <Youtube className="w-6 h-6" />
+                <Phone className="w-6 h-6" />
               </a>
             </div>
           </div>
