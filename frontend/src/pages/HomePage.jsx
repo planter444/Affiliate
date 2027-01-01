@@ -148,7 +148,7 @@ const HomePage = () => {
             </div>
 
             {/* Right Column - Product Image (Desktop: right side, Mobile: below trust) */}
-            <div className="md:flex items-center justify-center h-full pt-2 md:pt-0">
+            <div className="md:flex items-center justify-center h-full pt-2 md:pt-4">
               <img
                 src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=600&h=400&fit=crop"
                 alt="Products"
