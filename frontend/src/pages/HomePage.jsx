@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Search, Check, Star, Heart, Shield, Zap } from 'lucide-react'
+import { Search, Check, Star, Heart, Shield, Mail } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import Helmet from '../components/Helmet'
 
@@ -10,65 +10,68 @@ const HomePage = () => {
   const pageDescription = 'Honest reviews, curated lists, and simple comparisons to help you make smarter buying decisions on Amazon.'
 
   const categories = [
-    { id: 1, name: 'Electronics', image: 'https://images.unsplash.com/photo-1498049794561-7780e7231661?w=400&h=300&fit=crop' },
-    { id: 2, name: 'Home & Kitchen', image: 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&h=300&fit=crop' },
-    { id: 3, name: 'Computers & Accessories', image: 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400&h=300&fit=crop' },
-    { id: 4, name: 'Health & Personal Care', image: 'https://images.unsplash.com/photo-1559757175-5700dde675bc?w=400&h=300&fit=crop' },
-    { id: 5, name: 'Office Products', image: 'https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=400&h=300&fit=crop' },
-    { id: 6, name: 'Outdoor & Sports', image: 'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=400&h=300&fit=crop' },
+    { id: 1, name: 'Electronics', image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&h=200&fit=crop' },
+    { id: 2, name: 'Home & Kitchen', image: 'https://images.unsplash.com/photo-1570222094114-d054aab6422e?w=300&h=200&fit=crop' },
+    { id: 3, name: 'Computers & Accessories', image: 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=300&h=200&fit=crop' },
+    { id: 4, name: 'Health & Personal Care', image: 'https://images.unsplash.com/photo-1517836357463-df368909c77d?w=300&h=200&fit=crop' },
+    { id: 5, name: 'Office Products', image: 'https://images.unsplash.com/photo-1506439771560-b0750aca4e5a?w=300&h=200&fit=crop' },
+    { id: 6, name: 'Outdoor & Sports', image: 'https://images.unsplash.com/photo-1551632811-561732d1e306?w=300&h=200&fit=crop' },
   ]
 
   const featuredArticles = [
     {
       id: 1,
-      type: 'Best List',
+      badge: 'Best 5',
+      badgeColor: 'bg-blue-500',
       title: 'Best 5 Headphones for Work and Everyday Use',
-      description: 'Top noise-cancelling headphones perfect for remote work and daily commute.',
-      category: 'Electronics',
+      description: 'Comfortable, great sound, and excellent value for money.',
+      type: 'Review Guide',
       readTime: '8 min read',
-      image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=300&fit=crop'
+      image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=250&fit=crop'
     },
     {
       id: 2,
-      type: 'Comparison',
+      badge: 'Comparison',
+      badgeColor: 'bg-purple-500',
       title: 'Apple Watch vs Samsung Galaxy Watch: Which One Should You Buy?',
-      description: 'A detailed comparison of the two most popular smartwatches on the market.',
-      category: 'Electronics',
+      description: 'A side-by-side comparison to help you choose the right smartwatch.',
+      type: 'Comparison',
       readTime: '10 min read',
-      image: 'https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=400&h=300&fit=crop'
+      image: 'https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=400&h=250&fit=crop'
     },
     {
       id: 3,
-      type: 'Best List',
-      title: 'Best 10 Air Fryers for Healthy Cooking',
-      description: 'Discover the best air fryers that make healthy cooking easy and delicious.',
-      category: 'Home & Kitchen',
+      badge: 'Best 10',
+      badgeColor: 'bg-orange-500',
+      title: 'Best 10 Air Fryers for Healthy Cooking in 2026',
+      description: 'Top-rated air fryers for small, medium, and large families.',
+      type: 'Best Picks',
       readTime: '12 min read',
-      image: 'https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=400&h=300&fit=crop'
+      image: 'https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=400&h=250&fit=crop'
     },
   ]
 
   const latestReviews = [
     {
       id: 1,
-      title: 'Sony WH-1000XM5 Review: Still the Best Noise-Cancelling Headphones in 2026?',
-      image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=300&fit=crop',
-      readTime: '10 min read',
-      slug: 'sony-wh-1000xm5-review'
+      title: 'Lenovo IdeaPad 5 Review: A Great Everyday Laptop?',
+      image: 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=120&h=120&fit=crop',
+      readTime: '7 min read',
+      slug: 'lenovo-idepad-5-review'
     },
     {
       id: 2,
-      title: 'Dyson V15 Detect Review: The Ultimate Cordless Vacuum',
-      image: 'https://images.unsplash.com/photo-1558317374-067fb5f30001?w=400&h=300&fit=crop',
-      readTime: '8 min read',
-      slug: 'dyson-v15-detect-review'
+      title: 'Logitech MX Master 3S Review: Still Worth It?',
+      image: 'https://images.unsplash.com/photo-1527864552417-7fd93fc010cc?w=120&h=120&fit=crop',
+      readTime: '6 min read',
+      slug: 'logitech-mx-master-3s-review'
     },
     {
       id: 3,
-      title: 'Instant Pot Duo Plus Review: Worth the Hype?',
-      image: 'https://images.unsplash.com/photo-1585555660362-7b3c00e36f12?w=400&h=300&fit=crop',
-      readTime: '7 min read',
-      slug: 'instant-pot-duo-plus-review'
+      title: 'Amazon Echo (5th Gen) Review: Smarter and More Useful',
+      image: 'https://images.unsplash.com/photo-1543512214-098fbf218229?w=120&h=120&fit=crop',
+      readTime: '8 min read',
+      slug: 'amazon-echo-5th-gen-review'
     },
   ]
 
@@ -86,96 +89,103 @@ const HomePage = () => {
         url={window.location.href}
       />
 
-      {/* Hero Section - Dark Navy */}
-      <section className="bg-navy-900 text-white py-16 md:py-24">
-        <div className="container-custom">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            {/* Left Side */}
-            <div>
-              <h1 className="text-4xl md:text-5xl font-bold mb-6 leading-tight">
-                Find the Best Products on Amazon
+      {/* Hero Section - Compact 290-300px */}
+      <section className="bg-navy-900 text-white py-12 md:py-0 h-[300px]">
+        <div className="container-custom h-full">
+          <div className="grid md:grid-cols-2 gap-8 items-center h-full">
+            {/* Left Column */}
+            <div className="flex flex-col justify-center">
+              <h1 className="text-3xl md:text-4xl font-bold mb-3 leading-tight">
+                Find the Best Products on <span className="text-orange-500">Amazon</span>
               </h1>
-              <p className="text-lg text-gray-300 mb-8">
+              <p className="text-gray-300 text-sm md:text-base mb-4 max-w-lg">
                 Honest reviews, curated lists, and simple comparisons to help you make smarter buying decisions.
               </p>
 
               {/* Search Bar */}
-              <form onSubmit={handleSearch} className="mb-8">
-                <div className="flex flex-col sm:flex-row gap-3">
-                  <input
-                    type="text"
-                    placeholder="Search for product reviews, comparisons, or lists..."
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    className="flex-1 px-4 py-3 rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-orange-500"
-                  />
+              <form onSubmit={handleSearch} className="mb-4">
+                <div className="flex gap-2">
+                  <div className="relative flex-1">
+                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                    <input
+                      type="text"
+                      placeholder="Search for product reviews, comparisons, or lists..."
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      className="w-full pl-10 pr-4 py-2.5 rounded-lg text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"
+                    />
+                  </div>
                   <button
                     type="submit"
-                    className="bg-orange-500 hover:bg-orange-600 text-white px-6 py-3 rounded-lg font-semibold transition-colors"
+                    className="bg-orange-500 hover:bg-orange-600 text-white px-5 py-2.5 rounded-lg font-semibold transition-colors text-sm whitespace-nowrap"
                   >
                     Search
                   </button>
                 </div>
               </form>
 
-              {/* Trust Statements */}
-              <div className="space-y-3">
-                <div className="flex items-center space-x-3">
-                  <Check className="w-5 h-5 text-orange-500" />
+              {/* Trust Statements - Horizontal */}
+              <div className="flex flex-wrap gap-4 text-xs md:text-sm">
+                <div className="flex items-center space-x-2">
+                  <div className="w-6 h-6 rounded-full border-2 border-orange-500 flex items-center justify-center">
+                    <Check className="w-3 h-3 text-orange-500" />
+                  </div>
                   <span className="text-gray-300">Honest & Unbiased Reviews</span>
                 </div>
-                <div className="flex items-center space-x-3">
-                  <Check className="w-5 h-5 text-orange-500" />
+                <div className="flex items-center space-x-2">
+                  <div className="w-6 h-6 rounded-full border-2 border-orange-500 flex items-center justify-center">
+                    <Check className="w-3 h-3 text-orange-500" />
+                  </div>
                   <span className="text-gray-300">Top Product Recommendations</span>
                 </div>
-                <div className="flex items-center space-x-3">
-                  <Check className="w-5 h-5 text-orange-500" />
+                <div className="flex items-center space-x-2">
+                  <div className="w-6 h-6 rounded-full border-2 border-orange-500 flex items-center justify-center">
+                    <Check className="w-3 h-3 text-orange-500" />
+                  </div>
                   <span className="text-gray-300">Amazon Affiliate Picks</span>
                 </div>
               </div>
             </div>
 
-            {/* Right Side - Hero Image */}
-            <div className="hidden md:block">
-              <div className="bg-navy-800 rounded-2xl p-8 h-96 flex items-center justify-center overflow-hidden">
-                <img
-                  src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=600&h=400&fit=crop"
-                  alt="Electronics Products"
-                  className="w-full h-full object-cover rounded-xl"
-                />
-              </div>
+            {/* Right Column - Integrated Image */}
+            <div className="hidden md:flex items-center justify-center h-full">
+              <img
+                src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=500&h=300&fit=crop"
+                alt="Products"
+                className="w-full h-[240px] object-cover rounded-lg"
+              />
             </div>
           </div>
         </div>
       </section>
 
-      {/* Shop by Category */}
-      <section className="py-16 bg-white">
+      {/* Shop by Category - 6 cards in one row */}
+      <section className="py-10 bg-white">
         <div className="container-custom">
-          <div className="flex justify-between items-center mb-8">
-            <h2 className="text-3xl font-bold text-navy-900">Shop by Category</h2>
-            <Link to="/categories" className="text-orange-500 hover:text-orange-600 font-semibold">
+          <div className="flex justify-between items-center mb-6">
+            <h2 className="text-2xl font-bold text-navy-900">Shop by Category</h2>
+            <Link to="/categories" className="text-orange-500 hover:text-orange-600 font-semibold text-sm">
               View All Categories →
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
             {categories.map((category) => (
               <Link
                 key={category.id}
                 to={`/category/${category.name.toLowerCase().replace(/\s+/g, '-')}`}
                 className="group"
               >
-                <div className="bg-white border border-gray-200 rounded-xl overflow-hidden hover:shadow-lg transition-shadow">
-                  <div className="h-40 overflow-hidden">
+                <div className="bg-white border border-gray-200 rounded-lg overflow-hidden hover:shadow-md transition-shadow">
+                  <div className="h-28 overflow-hidden">
                     <img
                       src={category.image}
                       alt={category.name}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                     />
                   </div>
-                  <div className="p-4 text-center">
-                    <h3 className="font-bold text-navy-900 group-hover:text-orange-500 transition-colors">
+                  <div className="p-3 text-center">
+                    <h3 className="font-bold text-navy-900 group-hover:text-orange-500 transition-colors text-sm">
                       {category.name}
                     </h3>
                   </div>
@@ -187,38 +197,38 @@ const HomePage = () => {
       </section>
 
       {/* Featured Recommendations */}
-      <section className="py-16 bg-gray-50">
+      <section className="py-10 bg-white">
         <div className="container-custom">
-          <h2 className="text-3xl font-bold text-navy-900 mb-4">Featured Recommendations</h2>
-          <p className="text-gray-600 mb-8">
+          <h2 className="text-2xl font-bold text-navy-900 mb-2">Featured Recommendations</h2>
+          <p className="text-gray-600 text-sm mb-6">
             Our top picks, best lists, and comparisons to help you choose with confidence.
           </p>
 
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-3 gap-6">
             {featuredArticles.map((article) => (
               <Link
                 key={article.id}
                 to={`/review/${article.id}`}
                 className="group"
               >
-                <div className="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow">
-                  <div className="h-48 overflow-hidden">
+                <div className="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                  <div className="relative h-44 overflow-hidden">
                     <img
                       src={article.image}
                       alt={article.title}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                     />
-                  </div>
-                  <div className="p-6">
-                    <span className="inline-block bg-orange-100 text-orange-600 text-xs font-semibold px-3 py-1 rounded-full mb-3">
-                      {article.type}
+                    <span className={`absolute top-3 left-3 ${article.badgeColor} text-white text-xs font-semibold px-2 py-1 rounded`}>
+                      {article.badge}
                     </span>
-                    <h3 className="text-xl font-bold text-navy-900 mb-2 group-hover:text-orange-500 transition-colors">
+                  </div>
+                  <div className="p-4">
+                    <h3 className="text-base font-bold text-navy-900 mb-2 group-hover:text-orange-500 transition-colors line-clamp-2">
                       {article.title}
                     </h3>
-                    <p className="text-gray-600 text-sm mb-4">{article.description}</p>
-                    <div className="flex items-center justify-between text-sm text-gray-500">
-                      <span>{article.category}</span>
+                    <p className="text-gray-600 text-xs mb-3 line-clamp-2">{article.description}</p>
+                    <div className="flex items-center justify-between text-xs text-gray-500">
+                      <span>{article.type}</span>
                       <span>{article.readTime}</span>
                     </div>
                   </div>
@@ -229,37 +239,35 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* Latest Reviews */}
-      <section className="py-16 bg-white">
+      {/* Latest Reviews - Compact horizontal */}
+      <section className="py-10 bg-white">
         <div className="container-custom">
-          <div className="flex justify-between items-center mb-8">
-            <h2 className="text-3xl font-bold text-navy-900">Latest Reviews</h2>
-            <Link to="/categories" className="text-orange-500 hover:text-orange-600 font-semibold">
+          <div className="flex justify-between items-center mb-6">
+            <h2 className="text-2xl font-bold text-navy-900">Latest Reviews</h2>
+            <Link to="/categories" className="text-orange-500 hover:text-orange-600 font-semibold text-sm">
               View All Reviews →
             </Link>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-3 gap-6">
             {latestReviews.map((review) => (
               <Link
                 key={review.id}
                 to={`/review/${review.slug}`}
-                className="group"
+                className="group flex gap-4"
               >
-                <div className="bg-white border border-gray-200 rounded-xl overflow-hidden hover:shadow-lg transition-shadow">
-                  <div className="h-48 overflow-hidden">
-                    <img
-                      src={review.image}
-                      alt={review.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                    />
-                  </div>
-                  <div className="p-6">
-                    <h3 className="text-lg font-bold text-navy-900 mb-2 group-hover:text-orange-500 transition-colors line-clamp-2">
-                      {review.title}
-                    </h3>
-                    <span className="text-sm text-gray-500">{review.readTime}</span>
-                  </div>
+                <div className="w-20 h-20 flex-shrink-0">
+                  <img
+                    src={review.image}
+                    alt={review.title}
+                    className="w-full h-full object-cover rounded-lg"
+                  />
+                </div>
+                <div className="flex-1">
+                  <h3 className="text-sm font-bold text-navy-900 mb-1 group-hover:text-orange-500 transition-colors line-clamp-2">
+                    {review.title}
+                  </h3>
+                  <span className="text-xs text-gray-500">{review.readTime}</span>
                 </div>
               </Link>
             ))}
@@ -267,55 +275,61 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* Value Proposition */}
-      <section className="py-16 bg-white">
+      {/* Value Proposition - Horizontal with outline icons */}
+      <section className="py-8 bg-gray-50">
         <div className="container-custom">
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="text-center">
-              <div className="bg-orange-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Star className="w-8 h-8 text-orange-500" />
+          <div className="grid md:grid-cols-3 gap-6">
+            <div className="flex items-start space-x-3">
+              <div className="w-10 h-10 rounded-full border-2 border-orange-500 flex items-center justify-center flex-shrink-0">
+                <Star className="w-5 h-5 text-orange-500" />
               </div>
-              <h3 className="text-xl font-bold text-navy-900 mb-2">Curated Recommendations</h3>
-              <p className="text-gray-600">Save time with our handpicked picks.</p>
+              <div>
+                <h3 className="text-sm font-bold text-navy-900 mb-1">Curated Recommendations</h3>
+                <p className="text-xs text-gray-600">Save time with our handpicked picks.</p>
+              </div>
             </div>
 
-            <div className="text-center">
-              <div className="bg-orange-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Heart className="w-8 h-8 text-orange-500" />
+            <div className="flex items-start space-x-3">
+              <div className="w-10 h-10 rounded-full border-2 border-orange-500 flex items-center justify-center flex-shrink-0">
+                <Heart className="w-5 h-5 text-orange-500" />
               </div>
-              <h3 className="text-xl font-bold text-navy-900 mb-2">Honest & Practical Reviews</h3>
-              <p className="text-gray-600">Clear pros, cons, and real-world use.</p>
+              <div>
+                <h3 className="text-sm font-bold text-navy-900 mb-1">Honest & Practical Reviews</h3>
+                <p className="text-xs text-gray-600">Clear pros, cons, and real-world use.</p>
+              </div>
             </div>
 
-            <div className="text-center">
-              <div className="bg-orange-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Shield className="w-8 h-8 text-orange-500" />
+            <div className="flex items-start space-x-3">
+              <div className="w-10 h-10 rounded-full border-2 border-orange-500 flex items-center justify-center flex-shrink-0">
+                <Shield className="w-5 h-5 text-orange-500" />
               </div>
-              <h3 className="text-xl font-bold text-navy-900 mb-2">Better Buying Decisions</h3>
-              <p className="text-gray-600">Compare, shortlist, and buy with confidence.</p>
+              <div>
+                <h3 className="text-sm font-bold text-navy-900 mb-1">Better Buying Decisions</h3>
+                <p className="text-xs text-gray-600">Compare, shortlist, and buy with confidence.</p>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Newsletter Subscription */}
-      <section className="py-16 bg-navy-900 text-white">
+      {/* Newsletter - Compact Banner */}
+      <section className="py-8 bg-navy-900 text-white">
         <div className="container-custom text-center">
-          <h2 className="text-3xl font-bold mb-4">Get the Best Amazon Picks in Your Inbox</h2>
-          <p className="text-gray-300 mb-8">
+          <h2 className="text-xl font-bold mb-2">Get the Best Amazon Picks in Your Inbox</h2>
+          <p className="text-gray-300 text-sm mb-4">
             Subscribe for new reviews, top deals, and buying guides.
           </p>
 
           <form className="max-w-md mx-auto">
-            <div className="flex flex-col sm:flex-row gap-3">
+            <div className="flex gap-2">
               <input
                 type="email"
                 placeholder="Enter your email"
-                className="flex-1 px-4 py-3 rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-orange-500"
+                className="flex-1 px-4 py-2.5 rounded-lg text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"
               />
               <button
                 type="submit"
-                className="bg-orange-500 hover:bg-orange-600 text-white px-6 py-3 rounded-lg font-semibold transition-colors"
+                className="bg-orange-500 hover:bg-orange-600 text-white px-6 py-2.5 rounded-lg font-semibold transition-colors text-sm whitespace-nowrap"
               >
                 Subscribe
               </button>

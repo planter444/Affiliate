@@ -58,19 +58,19 @@ const CategoryPage = () => {
       </div>
 
       {/* Hero Section */}
-      <section className="bg-navy-900 text-white py-16">
+      <section className="bg-navy-900 text-white py-12">
         <div className="container-custom">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">{categoryName}</h1>
+          <h1 className="text-3xl md:text-4xl font-bold mb-4">{categoryName}</h1>
           <p className="text-lg text-gray-300">
             Discover the best products and reviews in {categoryName.toLowerCase()}.
           </p>
         </div>
       </section>
 
-      {/* Articles Grid */}
-      <section className="py-16 bg-white">
+      {/* Articles Grid - 2 columns on mobile */}
+      <section className="py-10 bg-white">
         <div className="container-custom">
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {articles.map((article) => (
               <Link
                 key={article.id}

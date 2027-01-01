@@ -66,13 +66,13 @@ const ReviewPage = () => {
         </div>
       </div>
 
-      <div className="container-custom py-8">
+      <div className="container-custom py-8 px-4 md:px-8">
         <div className="grid lg:grid-cols-3 gap-8">
           {/* Main Content */}
-          <div className="lg:col-span-2">
+          <div className="lg:col-span-2 min-w-0">
             {/* Article Header */}
             <div className="mb-8">
-              <h1 className="text-3xl md:text-4xl font-bold text-navy-900 mb-4">
+              <h1 className="text-2xl md:text-3xl font-bold text-navy-900 mb-4 break-words">
                 Sony WH-1000XM5 Review: Still the Best Noise-Cancelling Headphones in 2026?
               </h1>
 
@@ -83,13 +83,13 @@ const ReviewPage = () => {
                 </p>
               </div>
 
-              <div className="flex items-center space-x-4 text-sm text-gray-600 mb-4">
+              <div className="flex flex-wrap items-center space-x-2 text-sm text-gray-600 mb-4">
                 <span>Updated: Dec 20, 2026</span>
                 <span>•</span>
                 <span>10 min read</span>
               </div>
 
-              <div className="flex space-x-2">
+              <div className="flex flex-wrap gap-2">
                 <span className="bg-gray-100 text-gray-700 text-xs px-3 py-1 rounded-full">Headphones</span>
                 <span className="bg-gray-100 text-gray-700 text-xs px-3 py-1 rounded-full">Electronics</span>
               </div>

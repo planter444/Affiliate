@@ -31,11 +31,11 @@ const CategoriesPage = () => {
       </div>
 
       {/* Hero Section */}
-      <section className="bg-navy-900 text-white py-16">
+      <section className="bg-navy-900 text-white py-12">
         <div className="container-custom">
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div>
-              <h1 className="text-4xl md:text-5xl font-bold mb-4">Browse by Category</h1>
+              <h1 className="text-3xl md:text-4xl font-bold mb-4">Browse by Category</h1>
               <p className="text-lg text-gray-300">
                 Explore our curated product categories and find the best recommendations for your needs.
               </p>
@@ -47,10 +47,10 @@ const CategoriesPage = () => {
         </div>
       </section>
 
-      {/* Categories Grid */}
-      <section className="py-16 bg-white">
+      {/* Categories Grid - 2 columns on mobile */}
+      <section className="py-10 bg-white">
         <div className="container-custom">
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
             {categories.map((category) => (
               <Link
                 key={category.id}
@@ -78,10 +78,10 @@ const CategoriesPage = () => {
       </section>
 
       {/* Popular Recommendations */}
-      <section className="py-16 bg-gray-50">
+      <section className="py-10 bg-gray-50">
         <div className="container-custom">
-          <h2 className="text-3xl font-bold text-navy-900 mb-8">Popular Recommendations</h2>
-          <div className="grid md:grid-cols-3 gap-8">
+          <h2 className="text-2xl font-bold text-navy-900 mb-6">Popular Recommendations</h2>
+          <div className="grid md:grid-cols-3 gap-6">
             {[1, 2, 3].map((i) => (
               <div key={i} className="bg-white rounded-xl p-6 border border-gray-200">
                 <div className="bg-gray-100 h-40 rounded-lg mb-4 flex items-center justify-center text-4xl">
