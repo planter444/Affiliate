@@ -55,21 +55,21 @@ const HomePage = () => {
     {
       id: 1,
       title: 'Lenovo IdeaPad 5 Review: A Great Everyday Laptop?',
-      image: 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=120&h=120&fit=crop',
+      image: 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=180&h=150&fit=crop',
       readTime: '7 min read',
       slug: 'lenovo-idepad-5-review'
     },
     {
       id: 2,
       title: 'Logitech MX Master 3S Review: Still Worth It?',
-      image: 'https://images.unsplash.com/photo-1527864552417-7fd93fc010cc?w=120&h=120&fit=crop',
+      image: 'https://images.unsplash.com/photo-1527864552417-7fd93fc010cc?w=180&h=150&fit=crop',
       readTime: '6 min read',
       slug: 'logitech-mx-master-3s-review'
     },
     {
       id: 3,
       title: 'Amazon Echo (5th Gen) Review: Smarter and More Useful',
-      image: 'https://images.unsplash.com/photo-1543512214-098fbf218229?w=120&h=120&fit=crop',
+      image: 'https://images.unsplash.com/photo-1543512214-098fbf218229?w=180&h=150&fit=crop',
       readTime: '8 min read',
       slug: 'amazon-echo-5th-gen-review'
     },
@@ -239,7 +239,7 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* Latest Reviews - Compact horizontal */}
+      {/* Latest Reviews - Larger images with dividers */}
       <section className="py-10 bg-white">
         <div className="container-custom">
           <div className="flex justify-between items-center mb-6">
@@ -249,21 +249,21 @@ const HomePage = () => {
             </Link>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-6">
-            {latestReviews.map((review) => (
+          <div className="grid md:grid-cols-3 gap-6 divide-y md:divide-y-0 md:divide-x divide-gray-200">
+            {latestReviews.map((review, index) => (
               <Link
                 key={review.id}
                 to={`/review/${review.slug}`}
-                className="group flex gap-4"
+                className="group flex gap-4 items-center py-2"
               >
-                <div className="w-20 h-20 flex-shrink-0">
+                <div className="w-[160px] h-[140px] flex-shrink-0">
                   <img
                     src={review.image}
                     alt={review.title}
-                    className="w-full h-full object-cover rounded-lg"
+                    className="w-full h-full object-contain rounded-lg"
                   />
                 </div>
-                <div className="flex-1">
+                <div className="flex-1 min-w-0">
                   <h3 className="text-sm font-bold text-navy-900 mb-1 group-hover:text-orange-500 transition-colors line-clamp-2">
                     {review.title}
                   </h3>
@@ -312,29 +312,37 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* Newsletter - Compact Banner */}
-      <section className="py-8 bg-navy-900 text-white">
-        <div className="container-custom text-center">
-          <h2 className="text-xl font-bold mb-2">Get the Best Amazon Picks in Your Inbox</h2>
-          <p className="text-gray-300 text-sm mb-4">
-            Subscribe for new reviews, top deals, and buying guides.
-          </p>
-
-          <form className="max-w-md mx-auto">
-            <div className="flex gap-2">
-              <input
-                type="email"
-                placeholder="Enter your email"
-                className="flex-1 px-4 py-2.5 rounded-lg text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"
-              />
-              <button
-                type="submit"
-                className="bg-orange-500 hover:bg-orange-600 text-white px-6 py-2.5 rounded-lg font-semibold transition-colors text-sm whitespace-nowrap"
-              >
-                Subscribe
-              </button>
+      {/* Newsletter - Separate Rounded Banner */}
+      <section className="py-10 bg-white">
+        <div className="container-custom">
+          <div className="bg-navy-900 rounded-2xl px-8 py-8 md:py-10">
+            <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+              <div className="flex items-center gap-4">
+                <Mail className="w-10 h-10 text-orange-500 flex-shrink-0" />
+                <div className="text-white">
+                  <h2 className="text-xl font-bold mb-1">Get the Best Amazon Picks in Your Inbox</h2>
+                  <p className="text-gray-300 text-sm">
+                    Subscribe for new reviews, top deals, and buying guides.
+                  </p>
+                </div>
+              </div>
+              <form className="w-full md:w-auto">
+                <div className="flex gap-2">
+                  <input
+                    type="email"
+                    placeholder="Enter your email address"
+                    className="flex-1 md:w-80 px-4 py-2.5 rounded-lg text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"
+                  />
+                  <button
+                    type="submit"
+                    className="bg-orange-500 hover:bg-orange-600 text-white px-6 py-2.5 rounded-lg font-semibold transition-colors text-sm whitespace-nowrap"
+                  >
+                    Subscribe
+                  </button>
+                </div>
+              </form>
             </div>
-          </form>
+          </div>
         </div>
       </section>
     </div>
