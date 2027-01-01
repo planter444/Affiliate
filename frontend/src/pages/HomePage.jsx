@@ -124,25 +124,25 @@ const HomePage = () => {
                 </div>
               </form>
 
-              {/* Trust Statements - No ellipsis, allow wrapping */}
+              {/* Trust Statements - Icon left, text right, two lines */}
               <div className="grid grid-cols-3 gap-1 md:gap-4 text-[9px] md:text-xs md:text-sm">
-                <div className="flex flex-col items-center space-y-1">
-                  <div className="w-4 h-4 md:w-6 md:h-6 rounded-full border-2 border-orange-500 flex items-center justify-center flex-shrink-0">
-                    <ShieldCheck className="w-2 h-2 md:w-3 md:h-3 text-orange-500" />
+                <div className="flex items-center space-x-1 md:space-x-2">
+                  <div className="w-5 h-5 md:w-6 md:h-6 rounded-full border-2 border-orange-500 flex items-center justify-center flex-shrink-0">
+                    <ShieldCheck className="w-2.5 h-2.5 md:w-3 md:h-3 text-orange-500" />
                   </div>
-                  <span className="text-gray-300 text-center leading-tight">Honest & Unbiased Reviews</span>
+                  <span className="text-gray-300 text-left leading-tight">Honest & Unbiased Reviews</span>
                 </div>
-                <div className="flex flex-col items-center space-y-1">
-                  <div className="w-4 h-4 md:w-6 md:h-6 rounded-full border-2 border-orange-500 flex items-center justify-center flex-shrink-0">
-                    <Zap className="w-2 h-2 md:w-3 md:h-3 text-orange-500" />
+                <div className="flex items-center space-x-1 md:space-x-2">
+                  <div className="w-5 h-5 md:w-6 md:h-6 rounded-full border-2 border-orange-500 flex items-center justify-center flex-shrink-0">
+                    <Zap className="w-2.5 h-2.5 md:w-3 md:h-3 text-orange-500" />
                   </div>
-                  <span className="text-gray-300 text-center leading-tight">Top Product Recommendations</span>
+                  <span className="text-gray-300 text-left leading-tight">Top Product Recommendations</span>
                 </div>
-                <div className="flex flex-col items-center space-y-1">
-                  <div className="w-4 h-4 md:w-6 md:h-6 rounded-full border-2 border-orange-500 flex items-center justify-center flex-shrink-0">
-                    <Tag className="w-2 h-2 md:w-3 md:h-3 text-orange-500" />
+                <div className="flex items-center space-x-1 md:space-x-2">
+                  <div className="w-5 h-5 md:w-6 md:h-6 rounded-full border-2 border-orange-500 flex items-center justify-center flex-shrink-0">
+                    <Tag className="w-2.5 h-2.5 md:w-3 md:h-3 text-orange-500" />
                   </div>
-                  <span className="text-gray-300 text-center leading-tight">Amazon Affiliate Picks</span>
+                  <span className="text-gray-300 text-left leading-tight">Amazon Affiliate Picks</span>
                 </div>
               </div>
             </div>

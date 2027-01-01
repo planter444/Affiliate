@@ -14,7 +14,7 @@ const Navbar = () => {
           <div className="flex items-center space-x-2 md:space-x-3">
             <ShoppingCart className="w-5 h-5 md:w-8 md:h-8 text-orange-500 flex-shrink-0" />
             <div className="flex-shrink-0">
-              <Link to="/" className="text-sm md:text-xl font-bold text-navy-900 block leading-tight">EvitReviews</Link>
+              <Link to="/" className="text-sm md:text-xl font-bold text-navy-900 block leading-tight">Everyday Picks</Link>
               <p className="text-[9px] md:text-xs text-gray-500 leading-tight">Smart Choices. Better Products. Everyday.</p>
             </div>
           </div>
@@ -79,18 +79,17 @@ const Navbar = () => {
             </Link>
 
             {/* Search Icon */}
-            <button className="text-gray-700 hover:text-orange-500 transition-colors">
+            <button className="text-gray-700 hover:text-orange-500 transition-colors mr-2">
               <Search className="w-5 h-5" />
             </button>
-          </div>
 
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden text-gray-700"
-          >
-            {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
+            {/* Mobile Menu Button */}
+            <button
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              className="md:hidden text-gray-700"
+            >
+              {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </button>
         </div>
       </div>
 
