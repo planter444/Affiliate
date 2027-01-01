@@ -62,14 +62,14 @@ const HomePage = () => {
     {
       id: 2,
       title: 'Logitech MX Master 3S Review: Still Worth It?',
-      image: 'https://images.unsplash.com/photo-1527864552417-7fd93fc010cc?w=180&h=150&fit=crop',
+      image: 'https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?w=180&h=150&fit=crop',
       readTime: '6 min read',
       slug: 'logitech-mx-master-3s-review'
     },
     {
       id: 3,
       title: 'Amazon Echo (5th Gen) Review: Smarter and More Useful',
-      image: 'https://images.unsplash.com/photo-1543512214-098fbf218229?w=180&h=150&fit=crop',
+      image: 'https://images.unsplash.com/photo-1589492477829-5e65395b66cc?w=180&h=150&fit=crop',
       readTime: '8 min read',
       slug: 'amazon-echo-5th-gen-review'
     },
