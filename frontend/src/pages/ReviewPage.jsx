@@ -52,38 +52,38 @@ const ReviewPage = () => {
       />
 
       {/* Breadcrumb */}
-      <div className="bg-gray-50 py-4">
+      <div className="bg-gray-50 py-3 md:py-4">
         <div className="container-custom">
-          <nav className="text-sm text-gray-600">
+          <nav className="text-xs md:text-sm text-gray-600">
             <Link to="/" className="hover:text-orange-500">Home</Link>
-            <ChevronRight className="w-4 h-4 inline mx-1" />
+            <ChevronRight className="w-3 h-3 md:w-4 md:h-4 inline mx-1" />
             <Link to="/categories" className="hover:text-orange-500">Electronics</Link>
-            <ChevronRight className="w-4 h-4 inline mx-1" />
+            <ChevronRight className="w-3 h-3 md:w-4 md:h-4 inline mx-1" />
             <Link to="/category/electronics" className="hover:text-orange-500">Headphones</Link>
-            <ChevronRight className="w-4 h-4 inline mx-1" />
+            <ChevronRight className="w-3 h-3 md:w-4 md:h-4 inline mx-1" />
             <span className="text-gray-900">Sony WH-1000XM5 Review</span>
           </nav>
         </div>
       </div>
 
-      <div className="container-custom py-8 px-4 md:px-8">
-        <div className="grid lg:grid-cols-3 gap-8">
+      <div className="container-custom py-6 md:py-8 px-4 md:px-8">
+        <div className="grid lg:grid-cols-3 gap-6 md:gap-8">
           {/* Main Content */}
           <div className="lg:col-span-2 min-w-0">
             {/* Article Header */}
-            <div className="mb-8">
-              <h1 className="text-2xl md:text-3xl font-bold text-navy-900 mb-4 break-words">
+            <div className="mb-6 md:mb-8">
+              <h1 className="text-xl md:text-2xl lg:text-3xl font-bold text-navy-900 mb-3 md:mb-4 break-words">
                 Sony WH-1000XM5 Review: Still the Best Noise-Cancelling Headphones in 2026?
               </h1>
 
               {/* Affiliate Disclosure */}
-              <div className="bg-orange-50 border border-orange-200 rounded-lg p-4 mb-4">
-                <p className="text-orange-800 text-sm font-medium">
+              <div className="bg-orange-50 border border-orange-200 rounded-lg p-3 md:p-4 mb-3 md:mb-4">
+                <p className="text-orange-800 text-xs md:text-sm font-medium">
                   As an Amazon Associate I earn from qualifying purchases.
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center space-x-2 text-sm text-gray-600 mb-4">
+              <div className="flex flex-wrap items-center space-x-2 text-xs md:text-sm text-gray-600 mb-3 md:mb-4">
                 <span>Updated: Dec 20, 2026</span>
                 <span>•</span>
                 <span>10 min read</span>
@@ -152,10 +152,78 @@ const ReviewPage = () => {
               </div>
             </div>
 
-            {/* Quick Picks Comparison */}
+            {/* Quick Picks Comparison - Cards on mobile, table on desktop */}
             <div className="mb-8">
-              <h2 className="text-2xl font-bold text-navy-900 mb-6">Quick Picks: How It Compares</h2>
-              <div className="overflow-x-auto">
+              <h2 className="text-xl md:text-2xl font-bold text-navy-900 mb-4 md:mb-6">Quick Picks: How It Compares</h2>
+
+              {/* Mobile: Comparison Cards */}
+              <div className="md:hidden space-y-4">
+                <div className="bg-white border border-gray-200 rounded-xl p-4">
+                  <h3 className="font-bold text-navy-900 mb-3">Sony WH-1000XM5</h3>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Noise Cancellation:</span>
+                      <span className="font-medium">Excellent</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Battery Life:</span>
+                      <span className="font-medium">30 hours</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Comfort:</span>
+                      <span className="font-medium">Very Good</span>
+                    </div>
+                    <div className="mt-3">
+                      <span className="bg-green-100 text-green-800 text-xs font-semibold px-2 py-1 rounded-full">Best Overall</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-white border border-gray-200 rounded-xl p-4">
+                  <h3 className="font-bold text-navy-900 mb-3">Bose QuietComfort Ultra</h3>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Noise Cancellation:</span>
+                      <span className="font-medium">Excellent</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Battery Life:</span>
+                      <span className="font-medium">24 hours</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Comfort:</span>
+                      <span className="font-medium">Excellent</span>
+                    </div>
+                    <div className="mt-3">
+                      <span className="bg-blue-100 text-blue-800 text-xs font-semibold px-2 py-1 rounded-full">Great Alternative</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-white border border-gray-200 rounded-xl p-4">
+                  <h3 className="font-bold text-navy-900 mb-3">Sennheiser Momentum 4</h3>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Noise Cancellation:</span>
+                      <span className="font-medium">Good</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Battery Life:</span>
+                      <span className="font-medium">60 hours</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Comfort:</span>
+                      <span className="font-medium">Good</span>
+                    </div>
+                    <div className="mt-3">
+                      <span className="bg-purple-100 text-purple-800 text-xs font-semibold px-2 py-1 rounded-full">Longer Battery</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Desktop: Table */}
+              <div className="hidden md:block overflow-x-auto">
                 <table className="w-full bg-white border border-gray-200 rounded-lg">
                   <thead className="bg-gray-50">
                     <tr>
@@ -199,132 +267,135 @@ const ReviewPage = () => {
               </div>
             </div>
 
-            {/* Pros and Cons */}
-            <div className="grid md:grid-cols-2 gap-6 mb-8">
+            {/* Pros and Cons - Side by side on mobile */}
+            <div className="grid grid-cols-2 gap-3 md:gap-6 mb-8">
               {/* Pros */}
-              <div className="bg-green-50 border border-green-200 rounded-xl p-6">
-                <h3 className="text-xl font-bold text-green-800 mb-4">Pros</h3>
+              <div className="bg-green-50 border border-green-200 rounded-xl p-4 md:p-6">
+                <h3 className="text-base md:text-xl font-bold text-green-800 mb-3 md:mb-4">Pros</h3>
                 <ul className="space-y-2">
                   <li className="flex items-start space-x-2">
-                    <Check className="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0" />
-                    <span className="text-green-900">Industry-leading noise cancellation</span>
+                    <Check className="w-4 h-4 md:w-5 md:h-5 text-green-600 mt-0.5 flex-shrink-0" />
+                    <span className="text-green-900 text-xs md:text-sm">Industry-leading noise cancellation</span>
                   </li>
                   <li className="flex items-start space-x-2">
-                    <Check className="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0" />
-                    <span className="text-green-900">Great sound quality</span>
+                    <Check className="w-4 h-4 md:w-5 md:h-5 text-green-600 mt-0.5 flex-shrink-0" />
+                    <span className="text-green-900 text-xs md:text-sm">Great sound quality</span>
                   </li>
                   <li className="flex items-start space-x-2">
-                    <Check className="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0" />
-                    <span className="text-green-900">Lightweight and very comfortable</span>
+                    <Check className="w-4 h-4 md:w-5 md:h-5 text-green-600 mt-0.5 flex-shrink-0" />
+                    <span className="text-green-900 text-xs md:text-sm">Lightweight and very comfortable</span>
                   </li>
                   <li className="flex items-start space-x-2">
-                    <Check className="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0" />
-                    <span className="text-green-900">Up to 30 hours of battery life</span>
+                    <Check className="w-4 h-4 md:w-5 md:h-5 text-green-600 mt-0.5 flex-shrink-0" />
+                    <span className="text-green-900 text-xs md:text-sm">Up to 30 hours of battery life</span>
                   </li>
                   <li className="flex items-start space-x-2">
-                    <Check className="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0" />
-                    <span className="text-green-900">Reliable Bluetooth connection</span>
+                    <Check className="w-4 h-4 md:w-5 md:h-5 text-green-600 mt-0.5 flex-shrink-0" />
+                    <span className="text-green-900 text-xs md:text-sm">Reliable Bluetooth connection</span>
                   </li>
                 </ul>
               </div>
 
               {/* Cons */}
-              <div className="bg-red-50 border border-red-200 rounded-xl p-6">
-                <h3 className="text-xl font-bold text-red-800 mb-4">Cons</h3>
+              <div className="bg-red-50 border border-red-200 rounded-xl p-4 md:p-6">
+                <h3 className="text-base md:text-xl font-bold text-red-800 mb-3 md:mb-4">Cons</h3>
                 <ul className="space-y-2">
                   <li className="flex items-start space-x-2">
-                    <X className="w-5 h-5 text-red-600 mt-0.5 flex-shrink-0" />
-                    <span className="text-red-900">A bit pricey</span>
+                    <X className="w-4 h-4 md:w-5 md:h-5 text-red-600 mt-0.5 flex-shrink-0" />
+                    <span className="text-red-900 text-xs md:text-sm">A bit pricey</span>
                   </li>
                   <li className="flex items-start space-x-2">
-                    <X className="w-5 h-5 text-red-600 mt-0.5 flex-shrink-0" />
-                    <span className="text-red-900">No folding design</span>
+                    <X className="w-4 h-4 md:w-5 md:h-5 text-red-600 mt-0.5 flex-shrink-0" />
+                    <span className="text-red-900 text-xs md:text-sm">No folding design</span>
                   </li>
                   <li className="flex items-start space-x-2">
-                    <X className="w-5 h-5 text-red-600 mt-0.5 flex-shrink-0" />
-                    <span className="text-red-900">Case is slightly bulky</span>
+                    <X className="w-4 h-4 md:w-5 md:h-5 text-red-600 mt-0.5 flex-shrink-0" />
+                    <span className="text-red-900 text-xs md:text-sm">Case is slightly bulky</span>
                   </li>
                   <li className="flex items-start space-x-2">
-                    <X className="w-5 h-5 text-red-600 mt-0.5 flex-shrink-0" />
-                    <span className="text-red-900">Not water-resistant</span>
+                    <X className="w-4 h-4 md:w-5 md:h-5 text-red-600 mt-0.5 flex-shrink-0" />
+                    <span className="text-red-900 text-xs md:text-sm">Not water-resistant</span>
                   </li>
                 </ul>
               </div>
             </div>
 
-            {/* Who It Is For */}
-            <div className="mb-8">
-              <h2 className="text-2xl font-bold text-navy-900 mb-4">Who It Is For</h2>
-              <ul className="space-y-2">
-                <li className="flex items-start space-x-2">
-                  <Check className="w-5 h-5 text-blue-500 mt-0.5 flex-shrink-0" />
-                  <span className="text-gray-700">Frequent travelers</span>
-                </li>
-                <li className="flex items-start space-x-2">
-                  <Check className="w-5 h-5 text-blue-500 mt-0.5 flex-shrink-0" />
-                  <span className="text-gray-700">Remote workers and professionals</span>
-                </li>
-                <li className="flex items-start space-x-2">
-                  <Check className="w-5 h-5 text-blue-500 mt-0.5 flex-shrink-0" />
-                  <span className="text-gray-700">Music lovers who want high-quality sound</span>
-                </li>
-                <li className="flex items-start space-x-2">
-                  <Check className="w-5 h-5 text-blue-500 mt-0.5 flex-shrink-0" />
-                  <span className="text-gray-700">Anyone who values strong noise cancellation</span>
-                </li>
-              </ul>
-            </div>
+            {/* Who It Is For and Who Should Avoid It - Side by side on mobile */}
+            <div className="grid grid-cols-2 gap-3 md:gap-6 mb-8">
+              {/* Who It Is For */}
+              <div className="bg-blue-50 border border-blue-200 rounded-xl p-4 md:p-6">
+                <h3 className="text-base md:text-xl font-bold text-blue-800 mb-3 md:mb-4">Who It Is For</h3>
+                <ul className="space-y-2">
+                  <li className="flex items-start space-x-2">
+                    <Check className="w-4 h-4 md:w-5 md:h-5 text-blue-600 mt-0.5 flex-shrink-0" />
+                    <span className="text-gray-700 text-xs md:text-sm">Frequent travelers</span>
+                  </li>
+                  <li className="flex items-start space-x-2">
+                    <Check className="w-4 h-4 md:w-5 md:h-5 text-blue-600 mt-0.5 flex-shrink-0" />
+                    <span className="text-gray-700 text-xs md:text-sm">Remote workers and professionals</span>
+                  </li>
+                  <li className="flex items-start space-x-2">
+                    <Check className="w-4 h-4 md:w-5 md:h-5 text-blue-600 mt-0.5 flex-shrink-0" />
+                    <span className="text-gray-700 text-xs md:text-sm">Music lovers who want high-quality sound</span>
+                  </li>
+                  <li className="flex items-start space-x-2">
+                    <Check className="w-4 h-4 md:w-5 md:h-5 text-blue-600 mt-0.5 flex-shrink-0" />
+                    <span className="text-gray-700 text-xs md:text-sm">Anyone who values strong noise cancellation</span>
+                  </li>
+                </ul>
+              </div>
 
-            {/* Who Should Avoid It */}
-            <div className="mb-8">
-              <h2 className="text-2xl font-bold text-navy-900 mb-4">Who Should Avoid It</h2>
-              <ul className="space-y-2">
-                <li className="flex items-start space-x-2">
-                  <X className="w-5 h-5 text-orange-500 mt-0.5 flex-shrink-0" />
-                  <span className="text-gray-700">If you're on a tight budget</span>
-                </li>
-                <li className="flex items-start space-x-2">
-                  <X className="w-5 h-5 text-orange-500 mt-0.5 flex-shrink-0" />
-                  <span className="text-gray-700">If you prefer a more compact, foldable design</span>
-                </li>
-                <li className="flex items-start space-x-2">
-                  <X className="w-5 h-5 text-orange-500 mt-0.5 flex-shrink-0" />
-                  <span className="text-gray-700">If you need water or sweat resistance for workouts</span>
-                </li>
-              </ul>
+              {/* Who Should Avoid It */}
+              <div className="bg-yellow-50 border border-yellow-200 rounded-xl p-4 md:p-6">
+                <h3 className="text-base md:text-xl font-bold text-yellow-800 mb-3 md:mb-4">Who Should Avoid It</h3>
+                <ul className="space-y-2">
+                  <li className="flex items-start space-x-2">
+                    <X className="w-4 h-4 md:w-5 md:h-5 text-orange-600 mt-0.5 flex-shrink-0" />
+                    <span className="text-gray-700 text-xs md:text-sm">If you're on a tight budget</span>
+                  </li>
+                  <li className="flex items-start space-x-2">
+                    <X className="w-4 h-4 md:w-5 md:h-5 text-orange-600 mt-0.5 flex-shrink-0" />
+                    <span className="text-gray-700 text-xs md:text-sm">If you prefer a more compact, foldable design</span>
+                  </li>
+                  <li className="flex items-start space-x-2">
+                    <X className="w-4 h-4 md:w-5 md:h-5 text-orange-600 mt-0.5 flex-shrink-0" />
+                    <span className="text-gray-700 text-xs md:text-sm">If you need water or sweat resistance for workouts</span>
+                  </li>
+                </ul>
+              </div>
             </div>
 
             {/* Key Features and Performance */}
-            <div className="mb-8">
-              <h2 className="text-2xl font-bold text-navy-900 mb-4">Key Features and Performance</h2>
-              <div className="bg-gray-100 rounded-lg h-64 mb-4 flex items-center justify-center">
-                <div className="text-8xl">🎧</div>
+            <div className="mb-6 md:mb-8">
+              <h2 className="text-xl md:text-2xl font-bold text-navy-900 mb-3 md:mb-4">Key Features and Performance</h2>
+              <div className="bg-gray-100 rounded-lg h-48 md:h-64 mb-3 md:mb-4 flex items-center justify-center">
+                <div className="text-6xl md:text-8xl">🎧</div>
               </div>
-              <p className="text-gray-700 leading-relaxed">
+              <p className="text-gray-700 leading-relaxed text-sm md:text-base">
                 The Sony WH-1000XM5 features advanced noise cancellation technology that adapts to your environment. With multiple microphones on each earcup, it effectively blocks out a wide range of frequencies, from low rumbles to high-pitched sounds. The sound profile is well-balanced, with clear highs, rich mids, and punchy bass that doesn't overpower.
               </p>
             </div>
 
             {/* FAQ */}
-            <div className="mb-8">
-              <h2 className="text-2xl font-bold text-navy-900 mb-6">Frequently Asked Questions (FAQ)</h2>
-              <div className="space-y-4">
+            <div className="mb-6 md:mb-8">
+              <h2 className="text-xl md:text-2xl font-bold text-navy-900 mb-4 md:mb-6">Frequently Asked Questions (FAQ)</h2>
+              <div className="space-y-3 md:space-y-4">
                 {faqs.map((faq) => (
                   <div key={faq.id} className="border border-gray-200 rounded-lg">
                     <button
                       onClick={() => toggleFaq(faq.id)}
-                      className="w-full px-6 py-4 text-left flex items-center justify-between bg-white hover:bg-gray-50 transition-colors"
+                      className="w-full px-4 md:px-6 py-3 md:py-4 text-left flex items-center justify-between bg-white hover:bg-gray-50 transition-colors"
                     >
-                      <span className="font-medium text-navy-900">{faq.question}</span>
+                      <span className="font-medium text-navy-900 text-sm md:text-base">{faq.question}</span>
                       {openFaq === faq.id ? (
-                        <ChevronUp className="w-5 h-5 text-gray-500" />
+                        <ChevronUp className="w-4 h-4 md:w-5 md:h-5 text-gray-500 flex-shrink-0" />
                       ) : (
-                        <ChevronDown className="w-5 h-5 text-gray-500" />
+                        <ChevronDown className="w-4 h-4 md:w-5 md:h-5 text-gray-500 flex-shrink-0" />
                       )}
                     </button>
                     {openFaq === faq.id && (
-                      <div className="px-6 py-4 bg-gray-50 border-t border-gray-200">
-                        <p className="text-gray-700">{faq.answer}</p>
+                      <div className="px-4 md:px-6 py-3 md:py-4 bg-gray-50 border-t border-gray-200">
+                        <p className="text-gray-700 text-sm md:text-base">{faq.answer}</p>
                       </div>
                     )}
                   </div>
@@ -333,21 +404,21 @@ const ReviewPage = () => {
             </div>
 
             {/* Final Verdict */}
-            <div className="bg-navy-50 border border-navy-200 rounded-xl p-6 mb-8">
-              <h2 className="text-2xl font-bold text-navy-900 mb-4">Final Verdict</h2>
-              <p className="text-gray-700 leading-relaxed mb-6">
+            <div className="bg-navy-50 border border-navy-200 rounded-xl p-4 md:p-6 mb-6 md:mb-8">
+              <h2 className="text-xl md:text-2xl font-bold text-navy-900 mb-3 md:mb-4">Final Verdict</h2>
+              <p className="text-gray-700 leading-relaxed mb-4 md:mb-6 text-sm md:text-base">
                 The Sony WH-1000XM5 remains one of the best noise-cancelling headphones available in 2026. With its exceptional noise cancellation, comfortable design, and excellent sound quality, it's a top choice for anyone looking for premium wireless headphones. While it comes at a premium price, the features and performance justify the investment for most users.
               </p>
               <a
                 href="https://amazon.com"
                 target="_blank"
                 rel="sponsored nofollow"
-                className="inline-flex items-center justify-center bg-orange-500 hover:bg-orange-600 text-white px-6 py-3 rounded-lg font-semibold transition-colors space-x-2"
+                className="inline-flex items-center justify-center w-full md:w-auto bg-orange-500 hover:bg-orange-600 text-white px-6 py-3 rounded-lg font-semibold transition-colors space-x-2"
               >
                 <span>Check Price on Amazon</span>
                 <ExternalLink className="w-4 h-4" />
               </a>
-              <p className="text-center text-sm text-gray-500 mt-2">Opens in a new tab</p>
+              <p className="text-center text-xs md:text-sm text-gray-500 mt-2">Opens in a new tab</p>
             </div>
           </div>
 

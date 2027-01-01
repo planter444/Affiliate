@@ -89,13 +89,13 @@ const HomePage = () => {
         url={window.location.href}
       />
 
-      {/* Hero Section - Compact 290-300px */}
-      <section className="bg-navy-900 text-white py-12 md:py-0 h-[300px]">
-        <div className="container-custom h-full">
-          <div className="grid md:grid-cols-2 gap-8 items-center h-full">
+      {/* Hero Section - Auto-height for mobile, fixed for desktop */}
+      <section className="bg-navy-900 text-white py-8 md:py-0 md:h-[300px]">
+        <div className="container-custom">
+          <div className="grid md:grid-cols-2 gap-6 md:gap-8 items-center">
             {/* Left Column */}
             <div className="flex flex-col justify-center">
-              <h1 className="text-3xl md:text-4xl font-bold mb-3 leading-tight">
+              <h1 className="text-2xl md:text-3xl lg:text-4xl font-bold mb-3 leading-tight">
                 Find the Best Products on <span className="text-orange-500">Amazon</span>
               </h1>
               <p className="text-gray-300 text-sm md:text-base mb-4 max-w-lg">
@@ -104,7 +104,7 @@ const HomePage = () => {
 
               {/* Search Bar */}
               <form onSubmit={handleSearch} className="mb-4">
-                <div className="flex gap-2">
+                <div className="flex flex-col sm:flex-row gap-2">
                   <div className="relative flex-1">
                     <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
                     <input
@@ -124,30 +124,30 @@ const HomePage = () => {
                 </div>
               </form>
 
-              {/* Trust Statements - Horizontal */}
-              <div className="flex flex-wrap gap-4 text-xs md:text-sm">
+              {/* Trust Statements - Vertical on mobile, horizontal on desktop */}
+              <div className="flex flex-col md:flex-row md:flex-wrap gap-3 md:gap-4 text-xs md:text-sm">
                 <div className="flex items-center space-x-2">
-                  <div className="w-6 h-6 rounded-full border-2 border-orange-500 flex items-center justify-center">
-                    <Check className="w-3 h-3 text-orange-500" />
+                  <div className="w-5 h-5 md:w-6 md:h-6 rounded-full border-2 border-orange-500 flex items-center justify-center flex-shrink-0">
+                    <Check className="w-2.5 h-2.5 md:w-3 md:h-3 text-orange-500" />
                   </div>
                   <span className="text-gray-300">Honest & Unbiased Reviews</span>
                 </div>
                 <div className="flex items-center space-x-2">
-                  <div className="w-6 h-6 rounded-full border-2 border-orange-500 flex items-center justify-center">
-                    <Check className="w-3 h-3 text-orange-500" />
+                  <div className="w-5 h-5 md:w-6 md:h-6 rounded-full border-2 border-orange-500 flex items-center justify-center flex-shrink-0">
+                    <Check className="w-2.5 h-2.5 md:w-3 md:h-3 text-orange-500" />
                   </div>
                   <span className="text-gray-300">Top Product Recommendations</span>
                 </div>
                 <div className="flex items-center space-x-2">
-                  <div className="w-6 h-6 rounded-full border-2 border-orange-500 flex items-center justify-center">
-                    <Check className="w-3 h-3 text-orange-500" />
+                  <div className="w-5 h-5 md:w-6 md:h-6 rounded-full border-2 border-orange-500 flex items-center justify-center flex-shrink-0">
+                    <Check className="w-2.5 h-2.5 md:w-3 md:h-3 text-orange-500" />
                   </div>
                   <span className="text-gray-300">Amazon Affiliate Picks</span>
                 </div>
               </div>
             </div>
 
-            {/* Right Column - Integrated Image */}
+            {/* Right Column - Hide on mobile */}
             <div className="hidden md:flex items-center justify-center h-full">
               <img
                 src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=500&h=300&fit=crop"
@@ -159,17 +159,17 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* Shop by Category - 6 cards in one row */}
-      <section className="py-10 bg-white">
+      {/* Shop by Category - 2 columns on mobile, 6 on desktop */}
+      <section className="py-8 md:py-10 bg-white">
         <div className="container-custom">
-          <div className="flex justify-between items-center mb-6">
-            <h2 className="text-2xl font-bold text-navy-900">Shop by Category</h2>
+          <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-4 md:mb-6 gap-2">
+            <h2 className="text-xl md:text-2xl font-bold text-navy-900">Shop by Category</h2>
             <Link to="/categories" className="text-orange-500 hover:text-orange-600 font-semibold text-sm">
               View All Categories →
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 md:gap-4">
             {categories.map((category) => (
               <Link
                 key={category.id}
@@ -177,15 +177,15 @@ const HomePage = () => {
                 className="group"
               >
                 <div className="bg-white border border-gray-200 rounded-lg overflow-hidden hover:shadow-md transition-shadow">
-                  <div className="h-28 overflow-hidden">
+                  <div className="h-24 md:h-28 overflow-hidden">
                     <img
                       src={category.image}
                       alt={category.name}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                     />
                   </div>
-                  <div className="p-3 text-center">
-                    <h3 className="font-bold text-navy-900 group-hover:text-orange-500 transition-colors text-sm">
+                  <div className="p-2 md:p-3 text-center">
+                    <h3 className="font-bold text-navy-900 group-hover:text-orange-500 transition-colors text-xs md:text-sm">
                       {category.name}
                     </h3>
                   </div>
@@ -196,15 +196,15 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* Featured Recommendations */}
-      <section className="py-10 bg-white">
+      {/* Featured Recommendations - Stacked on mobile */}
+      <section className="py-8 md:py-10 bg-white">
         <div className="container-custom">
-          <h2 className="text-2xl font-bold text-navy-900 mb-2">Featured Recommendations</h2>
-          <p className="text-gray-600 text-sm mb-6">
+          <h2 className="text-xl md:text-2xl font-bold text-navy-900 mb-2">Featured Recommendations</h2>
+          <p className="text-gray-600 text-sm mb-4 md:mb-6">
             Our top picks, best lists, and comparisons to help you choose with confidence.
           </p>
 
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-3 gap-4 md:gap-6">
             {featuredArticles.map((article) => (
               <Link
                 key={article.id}
@@ -212,18 +212,18 @@ const HomePage = () => {
                 className="group"
               >
                 <div className="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow">
-                  <div className="relative h-44 overflow-hidden">
+                  <div className="relative h-36 md:h-44 overflow-hidden">
                     <img
                       src={article.image}
                       alt={article.title}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                     />
-                    <span className={`absolute top-3 left-3 ${article.badgeColor} text-white text-xs font-semibold px-2 py-1 rounded`}>
+                    <span className={`absolute top-2 md:top-3 left-2 md:left-3 ${article.badgeColor} text-white text-[10px] md:text-xs font-semibold px-2 py-1 rounded`}>
                       {article.badge}
                     </span>
                   </div>
-                  <div className="p-4">
-                    <h3 className="text-base font-bold text-navy-900 mb-2 group-hover:text-orange-500 transition-colors line-clamp-2">
+                  <div className="p-3 md:p-4">
+                    <h3 className="text-sm md:text-base font-bold text-navy-900 mb-2 group-hover:text-orange-500 transition-colors line-clamp-2">
                       {article.title}
                     </h3>
                     <p className="text-gray-600 text-xs mb-3 line-clamp-2">{article.description}</p>
@@ -239,24 +239,24 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* Latest Reviews - Larger images with dividers */}
-      <section className="py-10 bg-white">
+      {/* Latest Reviews - Stacked on mobile with dividers */}
+      <section className="py-8 md:py-10 bg-white">
         <div className="container-custom">
-          <div className="flex justify-between items-center mb-6">
-            <h2 className="text-2xl font-bold text-navy-900">Latest Reviews</h2>
+          <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-4 md:mb-6 gap-2">
+            <h2 className="text-xl md:text-2xl font-bold text-navy-900">Latest Reviews</h2>
             <Link to="/categories" className="text-orange-500 hover:text-orange-600 font-semibold text-sm">
               View All Reviews →
             </Link>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-6 divide-y md:divide-y-0 md:divide-x divide-gray-200">
+          <div className="flex flex-col md:grid md:grid-cols-3 gap-4 md:gap-6 divide-y md:divide-y-0 md:divide-x divide-gray-200">
             {latestReviews.map((review, index) => (
               <Link
                 key={review.id}
                 to={`/review/${review.slug}`}
-                className="group flex gap-4 items-center py-2"
+                className="group flex gap-4 items-center py-4 md:py-2"
               >
-                <div className="w-[160px] h-[140px] flex-shrink-0">
+                <div className="w-[120px] h-[100px] md:w-[160px] md:h-[140px] flex-shrink-0">
                   <img
                     src={review.image}
                     alt={review.title}
@@ -275,13 +275,13 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* Value Proposition - Horizontal with outline icons */}
-      <section className="py-8 bg-gray-50">
+      {/* Value Proposition - Stacked on mobile */}
+      <section className="py-6 md:py-8 bg-gray-50">
         <div className="container-custom">
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-3 gap-4 md:gap-6">
             <div className="flex items-start space-x-3">
-              <div className="w-10 h-10 rounded-full border-2 border-orange-500 flex items-center justify-center flex-shrink-0">
-                <Star className="w-5 h-5 text-orange-500" />
+              <div className="w-8 h-8 md:w-10 md:h-10 rounded-full border-2 border-orange-500 flex items-center justify-center flex-shrink-0">
+                <Star className="w-4 h-4 md:w-5 md:h-5 text-orange-500" />
               </div>
               <div>
                 <h3 className="text-sm font-bold text-navy-900 mb-1">Curated Recommendations</h3>
@@ -290,8 +290,8 @@ const HomePage = () => {
             </div>
 
             <div className="flex items-start space-x-3">
-              <div className="w-10 h-10 rounded-full border-2 border-orange-500 flex items-center justify-center flex-shrink-0">
-                <Heart className="w-5 h-5 text-orange-500" />
+              <div className="w-8 h-8 md:w-10 md:h-10 rounded-full border-2 border-orange-500 flex items-center justify-center flex-shrink-0">
+                <Heart className="w-4 h-4 md:w-5 md:h-5 text-orange-500" />
               </div>
               <div>
                 <h3 className="text-sm font-bold text-navy-900 mb-1">Honest & Practical Reviews</h3>
@@ -300,8 +300,8 @@ const HomePage = () => {
             </div>
 
             <div className="flex items-start space-x-3">
-              <div className="w-10 h-10 rounded-full border-2 border-orange-500 flex items-center justify-center flex-shrink-0">
-                <Shield className="w-5 h-5 text-orange-500" />
+              <div className="w-8 h-8 md:w-10 md:h-10 rounded-full border-2 border-orange-500 flex items-center justify-center flex-shrink-0">
+                <Shield className="w-4 h-4 md:w-5 md:h-5 text-orange-500" />
               </div>
               <div>
                 <h3 className="text-sm font-bold text-navy-900 mb-1">Better Buying Decisions</h3>
@@ -313,21 +313,21 @@ const HomePage = () => {
       </section>
 
       {/* Newsletter - Separate Rounded Banner */}
-      <section className="py-10 bg-white">
+      <section className="py-8 md:py-10 bg-white">
         <div className="container-custom">
-          <div className="bg-navy-900 rounded-2xl px-8 py-8 md:py-10">
-            <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-              <div className="flex items-center gap-4">
-                <Mail className="w-10 h-10 text-orange-500 flex-shrink-0" />
-                <div className="text-white">
-                  <h2 className="text-xl font-bold mb-1">Get the Best Amazon Picks in Your Inbox</h2>
-                  <p className="text-gray-300 text-sm">
+          <div className="bg-navy-900 rounded-2xl px-6 py-6 md:px-8 md:py-8 md:py-10">
+            <div className="flex flex-col md:flex-row items-center gap-4 md:gap-6">
+              <div className="flex items-center gap-3 md:gap-4 w-full md:w-auto">
+                <Mail className="w-8 h-8 md:w-10 md:h-10 text-orange-500 flex-shrink-0" />
+                <div className="text-white text-center md:text-left">
+                  <h2 className="text-lg md:text-xl font-bold mb-1">Get the Best Amazon Picks in Your Inbox</h2>
+                  <p className="text-gray-300 text-xs md:text-sm">
                     Subscribe for new reviews, top deals, and buying guides.
                   </p>
                 </div>
               </div>
               <form className="w-full md:w-auto">
-                <div className="flex gap-2">
+                <div className="flex flex-col sm:flex-row gap-2">
                   <input
                     type="email"
                     placeholder="Enter your email address"
