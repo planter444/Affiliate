@@ -79,19 +79,26 @@ const Navbar = () => {
             </Link>
 
             {/* Search Icon */}
-            <button className="text-gray-700 hover:text-orange-500 transition-colors mr-2">
+            <button className="text-gray-700 hover:text-orange-500 transition-colors">
+              <Search className="w-5 h-5" />
+            </button>
+          </div>
+
+          {/* Mobile Navigation */}
+          <div className="flex items-center space-x-2 md:hidden">
+            {/* Search Icon */}
+            <button className="text-gray-700 hover:text-orange-500 transition-colors">
               <Search className="w-5 h-5" />
             </button>
 
             {/* Mobile Menu Button */}
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="md:hidden text-gray-700"
+              className="text-gray-700"
             >
               {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
-        </div>
-      </div>
+          </div>
 
       {/* Mobile Menu - Push down instead of overlay */}
       {isMobileMenuOpen && (
