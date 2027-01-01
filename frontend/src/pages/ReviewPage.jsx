@@ -1,10 +1,14 @@
 import React, { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ChevronRight, Check, X, ExternalLink, ChevronDown, ChevronUp } from 'lucide-react'
+import Helmet from '../components/Helmet'
 
 const ReviewPage = () => {
   const { slug } = useParams()
   const [openFaq, setOpenFaq] = useState(null)
+
+  const pageTitle = 'Sony WH-1000XM5 Review: Still the Best Noise-Cancelling Headphones in 2026?'
+  const pageDescription = 'Comprehensive review of the Sony WH-1000XM5 noise-cancelling headphones. Features, performance, pros and cons, and our verdict.'
 
   const faqs = [
     {
@@ -40,6 +44,13 @@ const ReviewPage = () => {
 
   return (
     <div>
+      <Helmet
+        title={pageTitle}
+        description={pageDescription}
+        image="https://via.placeholder.com/1200x630"
+        url={window.location.href}
+      />
+
       {/* Breadcrumb */}
       <div className="bg-gray-50 py-4">
         <div className="container-custom">

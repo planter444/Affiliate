@@ -1,17 +1,21 @@
 import React, { useState } from 'react'
 import { Search, Check, Star, Heart, Shield, Zap } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import Helmet from '../components/Helmet'
 
 const HomePage = () => {
   const [searchQuery, setSearchQuery] = useState('')
 
+  const pageTitle = 'EvitReviews - Smart Choices. Better Products. Everyday.'
+  const pageDescription = 'Honest reviews, curated lists, and simple comparisons to help you make smarter buying decisions on Amazon.'
+
   const categories = [
-    { id: 1, name: 'Electronics', image: '🎧' },
-    { id: 2, name: 'Home & Kitchen', image: '🏠' },
-    { id: 3, name: 'Computers & Accessories', image: '💻' },
-    { id: 4, name: 'Health & Personal Care', image: '💊' },
-    { id: 5, name: 'Office Products', image: '📁' },
-    { id: 6, name: 'Outdoor & Sports', image: '⚽' },
+    { id: 1, name: 'Electronics', image: 'https://images.unsplash.com/photo-1498049794561-7780e7231661?w=400&h=300&fit=crop' },
+    { id: 2, name: 'Home & Kitchen', image: 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&h=300&fit=crop' },
+    { id: 3, name: 'Computers & Accessories', image: 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400&h=300&fit=crop' },
+    { id: 4, name: 'Health & Personal Care', image: 'https://images.unsplash.com/photo-1559757175-5700dde675bc?w=400&h=300&fit=crop' },
+    { id: 5, name: 'Office Products', image: 'https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=400&h=300&fit=crop' },
+    { id: 6, name: 'Outdoor & Sports', image: 'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=400&h=300&fit=crop' },
   ]
 
   const featuredArticles = [
@@ -22,7 +26,7 @@ const HomePage = () => {
       description: 'Top noise-cancelling headphones perfect for remote work and daily commute.',
       category: 'Electronics',
       readTime: '8 min read',
-      image: '🎧'
+      image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=300&fit=crop'
     },
     {
       id: 2,
@@ -31,7 +35,7 @@ const HomePage = () => {
       description: 'A detailed comparison of the two most popular smartwatches on the market.',
       category: 'Electronics',
       readTime: '10 min read',
-      image: '⌚'
+      image: 'https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=400&h=300&fit=crop'
     },
     {
       id: 3,
@@ -40,7 +44,7 @@ const HomePage = () => {
       description: 'Discover the best air fryers that make healthy cooking easy and delicious.',
       category: 'Home & Kitchen',
       readTime: '12 min read',
-      image: '🍳'
+      image: 'https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=400&h=300&fit=crop'
     },
   ]
 
@@ -48,21 +52,21 @@ const HomePage = () => {
     {
       id: 1,
       title: 'Sony WH-1000XM5 Review: Still the Best Noise-Cancelling Headphones in 2026?',
-      image: '🎧',
+      image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=300&fit=crop',
       readTime: '10 min read',
       slug: 'sony-wh-1000xm5-review'
     },
     {
       id: 2,
       title: 'Dyson V15 Detect Review: The Ultimate Cordless Vacuum',
-      image: '🧹',
+      image: 'https://images.unsplash.com/photo-1558317374-067fb5f30001?w=400&h=300&fit=crop',
       readTime: '8 min read',
       slug: 'dyson-v15-detect-review'
     },
     {
       id: 3,
       title: 'Instant Pot Duo Plus Review: Worth the Hype?',
-      image: '🍲',
+      image: 'https://images.unsplash.com/photo-1585555660362-7b3c00e36f12?w=400&h=300&fit=crop',
       readTime: '7 min read',
       slug: 'instant-pot-duo-plus-review'
     },
@@ -76,6 +80,13 @@ const HomePage = () => {
 
   return (
     <div>
+      <Helmet
+        title={pageTitle}
+        description={pageDescription}
+        image="https://via.placeholder.com/1200x630"
+        url={window.location.href}
+      />
+
       {/* Hero Section */}
       <section className="bg-navy-900 text-white py-16 md:py-24">
         <div className="container-custom">
@@ -127,8 +138,12 @@ const HomePage = () => {
 
             {/* Right Side - Hero Image */}
             <div className="hidden md:block">
-              <div className="bg-navy-800 rounded-2xl p-8 h-96 flex items-center justify-center">
-                <div className="text-8xl">📦🎧💻⌚</div>
+              <div className="bg-navy-800 rounded-2xl p-8 h-96 flex items-center justify-center overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=600&h=400&fit=crop"
+                  alt="Electronics"
+                  className="w-full h-full object-cover rounded-xl"
+                />
               </div>
             </div>
           </div>
@@ -152,11 +167,19 @@ const HomePage = () => {
                 to={`/category/${category.name.toLowerCase().replace(/\s+/g, '-')}`}
                 className="group"
               >
-                <div className="bg-white border border-gray-200 rounded-xl p-6 hover:shadow-lg transition-shadow text-center">
-                  <div className="text-5xl mb-4">{category.image}</div>
-                  <h3 className="font-semibold text-navy-900 group-hover:text-orange-500 transition-colors">
-                    {category.name}
-                  </h3>
+                <div className="bg-white border border-gray-200 rounded-xl overflow-hidden hover:shadow-lg transition-shadow">
+                  <div className="h-32 overflow-hidden">
+                    <img
+                      src={category.image}
+                      alt={category.name}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                  </div>
+                  <div className="p-4 text-center">
+                    <h3 className="font-semibold text-navy-900 group-hover:text-orange-500 transition-colors text-sm">
+                      {category.name}
+                    </h3>
+                  </div>
                 </div>
               </Link>
             ))}
@@ -180,8 +203,12 @@ const HomePage = () => {
                 className="group"
               >
                 <div className="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow">
-                  <div className="bg-gray-100 h-48 flex items-center justify-center text-6xl">
-                    {article.image}
+                  <div className="h-48 overflow-hidden">
+                    <img
+                      src={article.image}
+                      alt={article.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
                   </div>
                   <div className="p-6">
                     <span className="inline-block bg-orange-100 text-orange-600 text-xs font-semibold px-3 py-1 rounded-full mb-3">
@@ -221,8 +248,12 @@ const HomePage = () => {
                 className="group"
               >
                 <div className="bg-white border border-gray-200 rounded-xl overflow-hidden hover:shadow-lg transition-shadow">
-                  <div className="bg-gray-100 h-48 flex items-center justify-center text-6xl">
-                    {review.image}
+                  <div className="h-48 overflow-hidden">
+                    <img
+                      src={review.image}
+                      alt={review.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
                   </div>
                   <div className="p-6">
                     <h3 className="text-lg font-bold text-navy-900 mb-2 group-hover:text-orange-500 transition-colors line-clamp-2">

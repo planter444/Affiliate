@@ -1,6 +1,8 @@
 import express from 'express'
 import cors from 'cors'
 import dotenv from 'dotenv'
+import authRoutes from './routes/auth.js'
+import adminRoutes from './routes/admin.js'
 
 dotenv.config()
 
@@ -33,6 +35,10 @@ try {
 app.get('/health', (req, res) => {
   res.json({ status: 'ok', message: 'Server is running' })
 })
+
+// API Routes
+app.use('/api/auth', authRoutes)
+app.use('/api/admin', adminRoutes)
 
 // Routes
 app.get('/api/website-settings', async (req, res) => {

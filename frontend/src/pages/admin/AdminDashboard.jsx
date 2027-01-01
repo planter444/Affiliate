@@ -1,8 +1,23 @@
 import React from 'react'
-import { Routes, Route, Link, Outlet } from 'react-router-dom'
-import { LayoutDashboard, Settings, Navigation, Home, FolderOpen, FileText, Package, Link as LinkIcon, Mail, Layout, Search, Image, User, LogOut } from 'lucide-react'
+import { Routes, Route, Link, Outlet, useNavigate } from 'react-router-dom'
+import { LayoutDashboard, Settings, Navigation, FolderOpen, FileText, Image, LogOut } from 'lucide-react'
+import { useAuth } from '../../context/AuthContext'
+import DashboardHome from './DashboardHome'
+import NavigationManagement from './NavigationManagement'
+import CategoriesManagement from './CategoriesManagement'
+import ArticlesManagement from './ArticlesManagement'
+import SettingsManagement from './SettingsManagement'
+import MediaLibrary from './MediaLibrary'
 
 const AdminDashboard = () => {
+  const { logout } = useAuth()
+  const navigate = useNavigate()
+
+  const handleLogout = () => {
+    logout()
+    navigate('/admin72')
+  }
+
   return (
     <div className="min-h-screen bg-gray-100">
       <div className="flex">
@@ -15,17 +30,9 @@ const AdminDashboard = () => {
                 <LayoutDashboard className="w-5 h-5" />
                 <span>Dashboard</span>
               </Link>
-              <Link to="/admin72/settings" className="flex items-center space-x-3 px-4 py-2 rounded-lg hover:bg-navy-800 transition-colors">
-                <Settings className="w-5 h-5" />
-                <span>Website Settings</span>
-              </Link>
               <Link to="/admin72/navigation" className="flex items-center space-x-3 px-4 py-2 rounded-lg hover:bg-navy-800 transition-colors">
                 <Navigation className="w-5 h-5" />
-                <span>Header & Navigation</span>
-              </Link>
-              <Link to="/admin72/homepage" className="flex items-center space-x-3 px-4 py-2 rounded-lg hover:bg-navy-800 transition-colors">
-                <Home className="w-5 h-5" />
-                <span>Homepage Management</span>
+                <span>Navigation</span>
               </Link>
               <Link to="/admin72/categories" className="flex items-center space-x-3 px-4 py-2 rounded-lg hover:bg-navy-800 transition-colors">
                 <FolderOpen className="w-5 h-5" />
@@ -33,40 +40,23 @@ const AdminDashboard = () => {
               </Link>
               <Link to="/admin72/articles" className="flex items-center space-x-3 px-4 py-2 rounded-lg hover:bg-navy-800 transition-colors">
                 <FileText className="w-5 h-5" />
-                <span>Articles & Reviews</span>
-              </Link>
-              <Link to="/admin72/products" className="flex items-center space-x-3 px-4 py-2 rounded-lg hover:bg-navy-800 transition-colors">
-                <Package className="w-5 h-5" />
-                <span>Product Management</span>
-              </Link>
-              <Link to="/admin72/affiliate" className="flex items-center space-x-3 px-4 py-2 rounded-lg hover:bg-navy-800 transition-colors">
-                <LinkIcon className="w-5 h-5" />
-                <span>Affiliate Links</span>
-              </Link>
-              <Link to="/admin72/newsletter" className="flex items-center space-x-3 px-4 py-2 rounded-lg hover:bg-navy-800 transition-colors">
-                <Mail className="w-5 h-5" />
-                <span>Newsletter</span>
-              </Link>
-              <Link to="/admin72/footer" className="flex items-center space-x-3 px-4 py-2 rounded-lg hover:bg-navy-800 transition-colors">
-                <Layout className="w-5 h-5" />
-                <span>Footer Management</span>
-              </Link>
-              <Link to="/admin72/seo" className="flex items-center space-x-3 px-4 py-2 rounded-lg hover:bg-navy-800 transition-colors">
-                <Search className="w-5 h-5" />
-                <span>SEO Settings</span>
+                <span>Articles</span>
               </Link>
               <Link to="/admin72/media" className="flex items-center space-x-3 px-4 py-2 rounded-lg hover:bg-navy-800 transition-colors">
                 <Image className="w-5 h-5" />
                 <span>Media Library</span>
               </Link>
-              <Link to="/admin72/account" className="flex items-center space-x-3 px-4 py-2 rounded-lg hover:bg-navy-800 transition-colors">
-                <User className="w-5 h-5" />
-                <span>Admin Account</span>
+              <Link to="/admin72/settings" className="flex items-center space-x-3 px-4 py-2 rounded-lg hover:bg-navy-800 transition-colors">
+                <Settings className="w-5 h-5" />
+                <span>Settings</span>
               </Link>
-              <Link to="/" className="flex items-center space-x-3 px-4 py-2 rounded-lg hover:bg-navy-800 transition-colors mt-4">
+              <button
+                onClick={handleLogout}
+                className="flex items-center space-x-3 px-4 py-2 rounded-lg hover:bg-navy-800 transition-colors w-full text-left mt-4"
+              >
                 <LogOut className="w-5 h-5" />
                 <span>Logout</span>
-              </Link>
+              </button>
             </nav>
           </div>
         </aside>

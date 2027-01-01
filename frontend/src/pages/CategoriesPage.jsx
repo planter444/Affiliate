@@ -3,18 +3,18 @@ import { Link } from 'react-router-dom'
 
 const CategoriesPage = () => {
   const categories = [
-    { id: 1, name: 'Electronics', image: '🎧', slug: 'electronics' },
-    { id: 2, name: 'Home & Kitchen', image: '🏠', slug: 'home-kitchen' },
-    { id: 3, name: 'Computers & Accessories', image: '💻', slug: 'computers-accessories' },
-    { id: 4, name: 'Health & Personal Care', image: '💊', slug: 'health-personal-care' },
-    { id: 5, name: 'Office Products', image: '📁', slug: 'office-products' },
-    { id: 6, name: 'Outdoor & Sports', image: '⚽', slug: 'outdoor-sports' },
-    { id: 7, name: 'Books', image: '📚', slug: 'books' },
-    { id: 8, name: 'Toys & Games', image: '🎮', slug: 'toys-games' },
-    { id: 9, name: 'Beauty & Health', image: '💄', slug: 'beauty-health' },
-    { id: 10, name: 'Automotive', image: '🚗', slug: 'automotive' },
-    { id: 11, name: 'Pet Supplies', image: '🐕', slug: 'pet-supplies' },
-    { id: 12, name: 'Baby Products', image: '👶', slug: 'baby-products' },
+    { id: 1, name: 'Electronics', image: 'https://images.unsplash.com/photo-1498049794561-7780e7231661?w=400&h=300&fit=crop', slug: 'electronics' },
+    { id: 2, name: 'Home & Kitchen', image: 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&h=300&fit=crop', slug: 'home-kitchen' },
+    { id: 3, name: 'Computers & Accessories', image: 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400&h=300&fit=crop', slug: 'computers-accessories' },
+    { id: 4, name: 'Health & Personal Care', image: 'https://images.unsplash.com/photo-1559757175-5700dde675bc?w=400&h=300&fit=crop', slug: 'health-personal-care' },
+    { id: 5, name: 'Office Products', image: 'https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=400&h=300&fit=crop', slug: 'office-products' },
+    { id: 6, name: 'Outdoor & Sports', image: 'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=400&h=300&fit=crop', slug: 'outdoor-sports' },
+    { id: 7, name: 'Books', image: 'https://images.unsplash.com/photo-1512820790803-83ca734da794?w=400&h=300&fit=crop', slug: 'books' },
+    { id: 8, name: 'Toys & Games', image: 'https://images.unsplash.com/photo-1558060370-d644479cb6f7?w=400&h=300&fit=crop', slug: 'toys-games' },
+    { id: 9, name: 'Beauty & Health', image: 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400&h=300&fit=crop', slug: 'beauty-health' },
+    { id: 10, name: 'Automotive', image: 'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=400&h=300&fit=crop', slug: 'automotive' },
+    { id: 11, name: 'Pet Supplies', image: 'https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=400&h=300&fit=crop', slug: 'pet-supplies' },
+    { id: 12, name: 'Baby Products', image: 'https://images.unsplash.com/photo-1519689680058-324335c77eba?w=400&h=300&fit=crop', slug: 'baby-products' },
   ]
 
   return (
@@ -57,11 +57,19 @@ const CategoriesPage = () => {
                 to={`/category/${category.slug}`}
                 className="group"
               >
-                <div className="bg-white border border-gray-200 rounded-xl p-8 hover:shadow-lg transition-shadow text-center">
-                  <div className="text-6xl mb-4">{category.image}</div>
-                  <h3 className="font-semibold text-navy-900 group-hover:text-orange-500 transition-colors">
-                    {category.name}
-                  </h3>
+                <div className="bg-white border border-gray-200 rounded-xl overflow-hidden hover:shadow-lg transition-shadow">
+                  <div className="h-40 overflow-hidden">
+                    <img
+                      src={category.image}
+                      alt={category.name}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                  </div>
+                  <div className="p-4 text-center">
+                    <h3 className="font-semibold text-navy-900 group-hover:text-orange-500 transition-colors">
+                      {category.name}
+                    </h3>
+                  </div>
                 </div>
               </Link>
             ))}
